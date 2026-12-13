@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>A Little Surprise For You</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Happy 1st Marriage Anniversary!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
   :root {
-    --pink-bg: #fff0f5;
-    --pink-accent: #ff4d79;
-    --pink-soft: #ffb3c6;
-    --dark-bg: #0f0c1d;
-    --gold: #f5c542;
-    --text-dark: #2d1e2f;
+    --rose: #ff3b6b;
+    --rose-deep: #d91e4e;
+    --cream-bg: #fdf6f5;
+    --cosmic-bg: radial-gradient(circle at 50% 25%, #241336 0%, #110a1d 55%, #080510 100%);
+    --gold: #f4c150;
   }
 
   * {
@@ -29,8 +28,8 @@
     height: 100%;
     overflow: hidden;
     font-family: 'Poppins', sans-serif;
-    background: var(--pink-bg);
-    color: var(--text-dark);
+    background: var(--cream-bg);
+    color: #2d1e2f;
   }
 
   .stage {
@@ -42,9 +41,10 @@
     justify-content: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.8s ease;
+    transition: opacity 0.75s ease;
     padding: 20px;
     text-align: center;
+    overflow: hidden;
   }
 
   .stage.active {
@@ -52,28 +52,54 @@
     pointer-events: auto;
   }
 
+  .cosmic {
+    background: var(--cosmic-bg);
+    color: #fff;
+  }
+
+  /* Twinkling Starfield & Ambient Balloons for Cosmic Stages */
+  .starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 20%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 72% 18%, rgba(255,220,235,0.85), transparent),
+      radial-gradient(1.5px 1.5px at 85% 75%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 50% 42%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 22% 85%, rgba(255,200,220,0.75), transparent);
+    background-size: 260px 260px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.45; }
+    100% { opacity: 0.95; }
+  }
+
   .btn {
-    margin-top: 24px;
-    padding: 12px 28px;
+    margin-top: 22px;
+    padding: 12px 30px;
     border: none;
     border-radius: 50px;
-    background: var(--pink-accent);
+    background: linear-gradient(135deg, #ff4d79, #ff2a5f);
     color: white;
     font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+    box-shadow: 0 8px 24px rgba(255, 59, 107, 0.4);
     transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 5;
   }
+  .btn:active { transform: scale(0.95); }
 
-  .btn:active {
-    transform: scale(0.95);
-  }
-
-  /* STAGE 1: BOW & ARROW */
+  /* =========================================================
+     STAGE 1: BOW & ARROW
+     ========================================================= */
   #stage-bow {
-    background: radial-gradient(circle at center, #fff5f8 0%, #ffe3ec 100%);
+    background: radial-gradient(circle at 50% 35%, #fff8f8 0%, #f7e4e8 100%);
   }
   #bow-canvas {
     position: absolute;
@@ -82,327 +108,536 @@
     height: 100%;
     touch-action: none;
   }
-  .bow-hint {
+  .bow-top-text {
     position: absolute;
-    top: 10%;
+    top: 11%;
     z-index: 2;
     pointer-events: none;
   }
-  .bow-hint h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.9rem;
-    color: var(--pink-accent);
+  .bow-top-text p {
+    font-size: 1.05rem;
+    color: #5c474d;
+    letter-spacing: 0.5px;
   }
-  .bow-hint p {
-    font-size: 0.95rem;
-    color: #7a5c68;
-    margin-top: 6px;
+  .bow-bottom-hint {
+    position: absolute;
+    bottom: 7%;
+    font-size: 0.75rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #9e7b84;
+    pointer-events: none;
   }
 
-  /* STAGE 2: BLOOMING HEART TREE */
+  /* =========================================================
+     TRANSITION BANNER: HAPPY MARRIAGE ANNIVERSARY
+     ========================================================= */
+  #stage-banner {
+    background: linear-gradient(135deg, #ff2a55 0%, #e0113c 50%, #b80d30 100%);
+    color: white;
+    z-index: 20;
+  }
+  .banner-content {
+    transform: scale(0.6);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+  #stage-banner.active .banner-content {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .banner-content span {
+    display: inline-block;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+  }
+  .banner-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.3rem, 7vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+
+  /* =========================================================
+     STAGE 2: GROWING TREE & BLOOMING HEART CANOPY
+     ========================================================= */
   #stage-tree {
-    background: linear-gradient(180deg, #fff5f8 0%, #ffe6ee 100%);
+    background: linear-gradient(180deg, #fdf6f5 0%, #f9e6ea 100%);
+  }
+  .tree-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 780px;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .tree-layout {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  .tree-copy {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    max-width: 340px;
+  }
+  .tree-copy.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tree-copy .eyebrow {
+    font-size: 0.95rem;
+    color: #7d5a63;
+  }
+  .tree-copy h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.15rem;
+    color: var(--rose-deep);
+    line-height: 1.2;
+    margin: 8px 0;
+  }
+  .tree-copy .sub {
+    font-size: 0.92rem;
+    color: #6b4e56;
   }
   #tree-canvas {
-    max-width: 100%;
+    width: 340px;
     height: 360px;
-  }
-  .tree-text h2 {
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #9e6b7b;
-  }
-  .tree-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    color: var(--pink-accent);
-    margin: 6px 0;
+    max-width: 92vw;
   }
 
-  /* STAGE 3: INTERACTIVE CAKE */
-  #stage-cake {
-    background: radial-gradient(circle at bottom, #1e1638 0%, #090612 100%);
-    color: white;
-  }
-  .stars {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(white 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity: 0.25;
-    pointer-events: none;
-  }
-  .cake-container {
+  /* =========================================================
+     STAGE 3: STEP-BY-STEP FALLING CAKE & SHARP FLAME
+     ========================================================= */
+  .cake-stage-box {
     position: relative;
-    margin-top: 60px;
+    width: 280px;
+    height: 250px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
     cursor: pointer;
   }
-  .candle {
-    width: 14px;
-    height: 48px;
-    background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff4d79 6px, #ff4d79 12px);
-    margin: 0 auto;
-    border-radius: 4px 4px 0 0;
-    position: relative;
-  }
-  .flame {
-    width: 18px;
-    height: 28px;
-    background: radial-gradient(circle at 50% 80%, #fff 10%, #ffeb3b 45%, #ff9800 80%, transparent 100%);
-    border-radius: 50% 50% 35% 35%;
-    position: absolute;
-    top: -30px;
-    left: -2px;
-    box-shadow: 0 0 25px #ff9800, 0 0 50px #ffeb3b;
-    animation: flicker 0.15s infinite alternate;
-    transition: opacity 0.4s, transform 0.4s;
-  }
-  .flame.out {
-    opacity: 0;
-    transform: scale(0.1) translateY(-15px);
-  }
-  @keyframes flicker {
-    from { transform: scale(1) rotate(-2deg); }
-    to { transform: scale(1.06) rotate(2deg); }
-  }
-  .tier-top {
-    width: 140px;
-    height: 55px;
-    background: #ff8fa3;
-    border-radius: 12px 12px 0 0;
-    margin: 0 auto;
-    position: relative;
-    border-top: 8px solid #fff0f3;
-  }
-  .tier-bottom {
-    width: 210px;
-    height: 70px;
-    background: #ff4d79;
-    border-radius: 14px 14px 6px 6px;
-    margin: 0 auto;
-    border-top: 10px solid #fff0f3;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
-  }
-  .plate {
+
+  /* Plate */
+  .cake-plate {
     width: 250px;
     height: 12px;
-    background: #e0e0e0;
-    border-radius: 10px;
-    margin: 0 auto;
+    background: linear-gradient(90deg, #cfd4da, #ffffff, #cfd4da);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.5s ease;
+  }
+  .cake-plate.show {
+    opacity: 1;
+    transform: scale(1);
   }
 
-  /* STAGE 4: POP THE BALLOONS */
-  #stage-balloons {
-    background: linear-gradient(180deg, #fdfbfb 0%, #ebedee 100%);
-  }
-  .balloon-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    margin: 25px 0;
-    max-width: 420px;
-  }
-  .balloon-wrap {
+  /* Bottom Base Tier */
+  .cake-base {
     position: relative;
-    width: 75px;
-    height: 95px;
+    width: 205px;
+    height: 68px;
+    background: linear-gradient(180deg, #ff5d8f 0%, #d91e4e 100%);
+    border-radius: 10px 10px 4px 4px;
+    opacity: 0;
+    transform: translateY(-260px);
+    transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.3s ease;
+    overflow: hidden;
+  }
+  .cake-base.drop {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Upper Tier ("First Floor") */
+  .cake-top-tier {
+    position: relative;
+    width: 142px;
+    height: 54px;
+    background: linear-gradient(180deg, #ff8fab 0%, #ff4d79 100%);
+    border-radius: 10px 10px 0 0;
+    opacity: 0;
+    transform: translateY(-280px);
+    transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.3s ease;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .cake-top-tier.drop {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Cream Layer + Drips */
+  .cream-frosting {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 24px;
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.55s ease, opacity 0.4s ease;
+  }
+  .cream-frosting.spread {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  /* Candle */
+  .cake-candle {
+    position: relative;
+    width: 12px;
+    height: 44px;
+    background: repeating-linear-gradient(45deg, #fff8f0, #fff8f0 5px, #ff3b6b 5px, #ff3b6b 10px);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(-220px);
+    transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.25s ease;
+    z-index: 3;
+  }
+  .cake-candle.drop {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .wick {
+    width: 2px;
+    height: 7px;
+    background: #333;
+    margin: -7px auto 0;
+  }
+
+  /* Sharp-Tipped Swaying Torch Flame */
+  .torch-flame {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    width: 16px;
+    height: 30px;
+    margin-left: -8px;
+    /* Sharp pointed top teardrop shape */
+    clip-path: polygon(50% 0%, 82% 42%, 92% 72%, 74% 94%, 50% 100%, 26% 94%, 8% 72%, 18% 42%);
+    background: radial-gradient(circle at 50% 78%, #ffffff 10%, #fff066 42%, #ff8800 78%, #ff3300 100%);
+    filter: drop-shadow(0 0 12px #ff9900) drop-shadow(0 0 24px #ffdd44);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .torch-flame.lit {
+    opacity: 1;
+    transform: scale(1);
+    animation: torchSway 1.1s ease-in-out infinite alternate;
+  }
+  .torch-flame.blown {
+    opacity: 0 !important;
+    transform: scale(0.1) translateY(-18px) !important;
+    animation: none;
+  }
+
+  @keyframes torchSway {
+    0%   { transform: rotate(-6deg) scaleY(1); }
+    35%  { transform: rotate(4deg) scaleY(1.07); }
+    70%  { transform: rotate(-3deg) scaleY(0.96); }
+    100% { transform: rotate(7deg) scaleY(1.05); }
+  }
+
+  /* =========================================================
+     STAGE 4: POP THE BALLOONS + STACKED REASON CARDS
+     ========================================================= */
+  .balloon-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px 0 14px;
+    min-height: 92px;
+  }
+  .balloon-item {
+    position: relative;
+    width: 56px;
+    height: 72px;
     cursor: pointer;
-    animation: float 3s ease-in-out infinite;
+    animation: bobble 2.8s ease-in-out infinite;
+    transition: transform 0.25s, opacity 0.25s;
   }
-  .balloon-wrap:nth-child(even) { animation-delay: 1.2s; }
-  @keyframes float {
+  .balloon-item:nth-child(2) { animation-delay: 0.4s; }
+  .balloon-item:nth-child(3) { animation-delay: 0.8s; }
+  .balloon-item:nth-child(4) { animation-delay: 1.2s; }
+  .balloon-item:nth-child(5) { animation-delay: 1.6s; }
+  @keyframes bobble {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-9px); }
   }
-  .balloon {
+  .balloon-body {
     width: 100%;
     height: 100%;
-    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
-    box-shadow: inset -8px -8px 16px rgba(0,0,0,0.15);
+    border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
+    box-shadow: inset -7px -7px 14px rgba(0,0,0,0.22), inset 5px 5px 10px rgba(255,255,255,0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
     font-weight: 600;
-    font-size: 1.2rem;
-    transition: transform 0.2s;
+    color: rgba(255,255,255,0.9);
   }
-  .balloon::after {
+  .balloon-body::after {
     content: '';
     position: absolute;
-    bottom: -18px;
+    bottom: -16px;
     left: 50%;
-    width: 2px;
-    height: 18px;
-    background: #aaa;
+    width: 1.5px;
+    height: 16px;
+    background: rgba(255,255,255,0.45);
   }
-  .balloon-wrap.popped .balloon {
-    transform: scale(1.4);
+  .balloon-item.popped {
+    transform: scale(1.45);
     opacity: 0;
     pointer-events: none;
   }
-  .reason-box {
-    min-height: 75px;
-    max-width: 380px;
-    background: white;
-    padding: 16px 20px;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+
+  .reasons-stack {
+    width: 100%;
+    max-width: 390px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.95rem;
-    color: var(--text-dark);
+    flex-direction: column;
+    gap: 8px;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .reason-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: left;
+    animation: slideCard 0.4s ease forwards;
+  }
+  @keyframes slideCard {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reason-card small {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    color: #ff8fab;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .reason-card p {
+    font-size: 0.86rem;
+    color: #f5eef2;
+    line-height: 1.4;
   }
 
-  /* STAGE 5: MEMORY LANE POLAROIDS */
-  #stage-memories {
-    background: #fff8f0;
-  }
-  .carousel {
+  /* =========================================================
+     STAGE 5: MEMORY LANE CAROUSEL
+     ========================================================= */
+  .polaroid-track {
     display: flex;
     gap: 18px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     width: 100%;
-    max-width: 450px;
-    padding: 20px 10px;
+    max-width: 440px;
+    padding: 18px 24px;
     scrollbar-width: none;
   }
-  .carousel::-webkit-scrollbar { display: none; }
-  .polaroid {
-    flex: 0 0 240px;
+  .polaroid-track::-webkit-scrollbar { display: none; }
+  .polaroid-card {
+    flex: 0 0 230px;
     scroll-snap-align: center;
-    background: white;
-    padding: 12px 12px 24px 12px;
+    background: #fff;
+    padding: 10px 10px 20px;
     border-radius: 6px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-    transform: rotate(-1.5deg);
-  }
-  .polaroid:nth-child(even) { transform: rotate(1.5deg); }
-  .polaroid img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 4px;
-    background: #eee;
-  }
-  .polaroid p {
-    font-family: 'Caveat', cursive;
-    font-size: 1.35rem;
-    margin-top: 12px;
-    color: #333;
-  }
-
-  /* STAGE 6: SEALED ENVELOPE */
-  #stage-envelope {
-    background: radial-gradient(circle, #fff3e6 0%, #ffe0cc 100%);
-  }
-  .envelope-wrapper {
-    position: relative;
-    width: 300px;
-    height: 200px;
-    background: #e6b85c;
-    border-radius: 8px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-    cursor: pointer;
-    margin-top: 30px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    transform: rotate(-2deg);
     transition: transform 0.3s;
   }
-  .envelope-flap {
+  .polaroid-card:nth-child(even) { transform: rotate(2deg); }
+  .polaroid-card img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #222;
+  }
+  .polaroid-card p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: #2b1d24;
+    margin-top: 10px;
+  }
+
+  /* =========================================================
+     STAGE 6: SEALED ENVELOPE & TYPEWRITER LETTER
+     ========================================================= */
+  .envelope-box {
+    position: relative;
+    width: 290px;
+    height: 190px;
+    background: linear-gradient(135deg, #e5b254, #c99232);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    cursor: pointer;
+    margin-top: 26px;
+  }
+  .env-flap {
     position: absolute;
     top: 0;
     left: 0;
-    width: 0;
-    height: 0;
-    border-left: 150px solid transparent;
-    border-right: 150px solid transparent;
-    border-top: 110px solid #d4a03d;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-top: 105px solid #b57f24;
     transform-origin: top;
     transition: transform 0.6s ease;
     z-index: 3;
   }
-  .envelope-wrapper.open .envelope-flap {
+  .envelope-box.opened .env-flap {
     transform: rotateX(180deg);
     z-index: 1;
   }
-  .wax-seal {
+  .env-seal {
     position: absolute;
-    top: 85px;
+    top: 82px;
     left: 50%;
     transform: translateX(-50%);
     width: 44px;
     height: 44px;
-    background: #c92a2a;
     border-radius: 50%;
-    z-index: 4;
+    background: #b81d24;
+    color: #ffe3b3;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffd8a8;
     font-size: 1.2rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    z-index: 4;
     transition: opacity 0.3s;
   }
-  .envelope-wrapper.open .wax-seal { opacity: 0; }
-  .letter-modal {
+  .envelope-box.opened .env-seal { opacity: 0; }
+
+  .letter-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(8, 5, 16, 0.78);
+    backdrop-filter: blur(5px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.5s;
-    z-index: 10;
+    transition: opacity 0.45s ease;
+    z-index: 30;
   }
-  .letter-modal.show {
+  .letter-overlay.visible {
     opacity: 1;
     pointer-events: auto;
   }
-  .letter-paper {
-    background: #fffdf9;
-    max-width: 420px;
+  .letter-sheet {
+    background: #fffcf7;
+    color: #2d1e2f;
     width: 100%;
-    padding: 28px 24px;
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    max-width: 410px;
+    border-radius: 16px;
+    padding: 26px 22px;
     text-align: left;
-    max-height: 80vh;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.55);
+    max-height: 82vh;
     overflow-y: auto;
   }
-  .letter-paper h3 {
+  .letter-sheet h3 {
     font-family: 'Playfair Display', serif;
-    color: var(--pink-accent);
+    color: var(--rose-deep);
+    font-size: 1.35rem;
     margin-bottom: 12px;
   }
-  .letter-paper p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: #444;
+  .letter-sheet p {
+    font-size: 0.92rem;
+    line-height: 1.7;
     white-space: pre-line;
+    color: #3d2c35;
   }
 
-  /* STAGE 7: FINALE */
-  #stage-finale {
-    background: radial-gradient(circle, #fff0f5 0%, #ffc2d1 100%);
+  /* =========================================================
+     STAGE 7: DECORATED VIDEO CLIP FRAME (LIKE REFERENCE VIDEO)
+     ========================================================= */
+  .video-card {
+    position: relative;
+    width: 245px;
+    height: 390px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #1a1128;
+    border: 3px solid rgba(255,255,255,0.18);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.6);
   }
-  .finale-gif {
-    width: 220px;
-    height: 220px;
+  .bunting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ff4d79 0 14px,
+      #ffd166 14px 28px,
+      #06d6a0 28px 42px,
+      #4cc9f0 42px 56px
+    );
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 88% 35%, 80% 100%, 72% 35%, 64% 100%, 56% 35%, 48% 100%, 40% 35%, 32% 100%, 24% 35%, 16% 100%, 8% 35%, 0 100%);
+    z-index: 3;
+  }
+  .video-card video, .video-card img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 12px 30px rgba(255, 77, 121, 0.25);
-    margin-bottom: 20px;
+  }
+  .skip-link {
+    margin-top: 14px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* =========================================================
+     STAGE 8: FINALE
+     ========================================================= */
+  .finale-sticker {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 22px;
+    margin: 18px 0;
+    box-shadow: 0 12px 35px rgba(255, 77, 121, 0.35);
   }
   #stage-finale h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 2.3rem;
-    color: var(--pink-accent);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.15;
+    text-shadow: 0 4px 20px rgba(255, 77, 121, 0.45);
   }
 </style>
 </head>
@@ -410,258 +645,360 @@
 
   <!-- STAGE 1: BOW & ARROW -->
   <section id="stage-bow" class="stage active">
-    <div class="bow-hint">
-      <h1>a little something, for you</h1>
-      <p>Pull back the bow and aim at the heart</p>
+    <div class="bow-top-text">
+      <p>a little something, for you</p>
     </div>
     <canvas id="bow-canvas"></canvas>
+    <div class="bow-bottom-hint">PULL &amp; RELEASE</div>
   </section>
 
-  <!-- STAGE 2: BLOOMING HEART TREE -->
+  <!-- TRANSITION BANNER: HAPPY MARRIAGE ANNIVERSARY -->
+  <section id="stage-banner" class="stage">
+    <div class="banner-content">
+      <span>1 Year of Forever</span>
+      <h1>Happy Marriage<br>Anniversary</h1>
+    </div>
+  </section>
+
+  <!-- STAGE 2: GROWING TREE & BLOOMING HEARTS -->
   <section id="stage-tree" class="stage">
-    <canvas id="tree-canvas" width="360" height="360"></canvas>
-    <div class="tree-text">
-      <h2>It's officially your day</h2>
-      <h1 id="display-title">Happy Birthday!</h1>
-      <p style="color:#7a5c68; font-size:0.9rem;">Made something special just for you</p>
+    <div class="tree-layout">
+      <div class="tree-copy" id="tree-copy">
+        <p class="eyebrow">365 days of us</p>
+        <h1 id="tree-headline">Happy 1st Anniversary!</h1>
+        <p class="sub" id="tree-subline">Every day with you is my favorite day.</p>
+        <button class="btn" onclick="goToStage('stage-cake')">Next &rarr;</button>
+      </div>
+      <canvas id="tree-canvas" width="360" height="380"></canvas>
     </div>
-    <button class="btn" onclick="goToStage('stage-cake')">Next &rarr;</button>
   </section>
 
-  <!-- STAGE 3: INTERACTIVE CAKE -->
-  <section id="stage-cake" class="stage">
-    <div class="stars"></div>
-    <h2 id="cake-prompt" style="font-family:'Playfair Display',serif; font-size:1.8rem;">Make a wish!</h2>
-    <p id="cake-sub" style="color:#bbb; font-size:0.9rem; margin-top:6px;">Tap the candle flame to blow it out</p>
-    <div class="cake-container" onclick="blowCandle()">
-      <div class="candle"><div class="flame" id="candle-flame"></div></div>
-      <div class="tier-top"></div>
-      <div class="tier-bottom"></div>
-      <div class="plate"></div>
+  <!-- STAGE 3: STEP-BY-STEP FALLING CAKE -->
+  <section id="stage-cake" class="stage cosmic">
+    <div class="starfield"></div>
+    <p style="font-size:0.95rem; color:#ff8fab; z-index:2;">First things first 🎂</p>
+    <h2 id="cake-title" style="font-family:'Playfair Display',serif; font-size:1.75rem; margin-top:4px; z-index:2;">Baking our 1st year cake...</h2>
+    <p id="cake-hint" style="font-size:0.88rem; color:#cbbad6; margin-top:4px; z-index:2;">Watch it come together</p>
+
+    <div class="cake-stage-box" onclick="blowOutFlame()">
+      <!-- Candle & Sharp-Tipped Flame -->
+      <div class="cake-candle" id="cake-candle">
+        <div class="wick"></div>
+        <div class="torch-flame" id="torch-flame"></div>
+      </div>
+
+      <!-- Upper Tier ("First Floor") + Cream Drips -->
+      <div class="cake-top-tier" id="cake-top">
+        <svg class="cream-frosting" id="cream-top" viewBox="0 0 142 26" preserveAspectRatio="none">
+          <path d="M0,0 L142,0 L142,12 Q132,24 122,12 Q112,26 100,13 Q88,24 76,12 Q64,25 52,12 Q40,24 28,13 Q16,25 6,12 L0,14 Z" fill="#fff7fa"/>
+        </svg>
+      </div>
+
+      <!-- Bottom Base Tier + Cream Drips -->
+      <div class="cake-base" id="cake-base">
+        <svg class="cream-frosting" id="cream-base" viewBox="0 0 205 28" preserveAspectRatio="none">
+          <path d="M0,0 L205,0 L205,13 Q192,26 178,13 Q164,28 150,14 Q136,26 122,13 Q108,27 94,13 Q80,26 66,14 Q52,27 38,13 Q24,26 10,13 L0,15 Z" fill="#fff7fa"/>
+        </svg>
+      </div>
+
+      <!-- Plate -->
+      <div class="cake-plate" id="cake-plate"></div>
     </div>
-    <button class="btn" id="cake-next-btn" style="display:none;" onclick="goToStage('stage-balloons')">Continue &rarr;</button>
+
+    <button class="btn" id="cake-continue" style="display:none;" onclick="goToStage('stage-balloons')">Continue &rarr;</button>
   </section>
 
   <!-- STAGE 4: POP THE BALLOONS -->
-  <section id="stage-balloons" class="stage">
-    <h2 style="font-family:'Playfair Display',serif; color:var(--pink-accent); font-size:1.8rem;">Pop the Balloons</h2>
-    <p style="font-size:0.9rem; color:#666;">Tap each balloon to reveal a reason</p>
-    <div class="balloon-grid" id="balloon-grid"></div>
-    <div class="reason-box" id="reason-box">Tap any balloon above...</div>
-    <button class="btn" id="balloon-next-btn" style="display:none;" onclick="goToStage('stage-memories')">See Memories &rarr;</button>
+  <section id="stage-balloons" class="stage cosmic">
+    <div class="starfield"></div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">Pop the Balloons 🎈</h2>
+    <p style="font-size:0.85rem; color:#cbbad6; margin-top:4px; z-index:2;">Tap each balloon for a 1st-year memory</p>
+    <div class="balloon-row" id="balloon-row"></div>
+    <div class="reasons-stack" id="reasons-stack"></div>
+    <button class="btn" id="balloons-continue" style="display:none;" onclick="goToStage('stage-memories')">Keep going &rarr;</button>
   </section>
 
   <!-- STAGE 5: MEMORY LANE -->
-  <section id="stage-memories" class="stage">
-    <h2 style="font-family:'Playfair Display',serif; color:var(--pink-accent); font-size:1.8rem;">Memory Lane</h2>
-    <p style="font-size:0.85rem; color:#777;">Swipe through our favorite moments</p>
-    <div class="carousel" id="memory-carousel"></div>
-    <button class="btn" onclick="goToStage('stage-envelope')">Open Your Letter &rarr;</button>
+  <section id="stage-memories" class="stage cosmic">
+    <div class="starfield"></div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">A walk down memory lane</h2>
+    <p style="font-size:0.82rem; color:#cbbad6; margin-top:4px; z-index:2;">Swipe through our favorite moments &uarr;</p>
+    <div class="polaroid-track" id="polaroid-track"></div>
+    <button class="btn" onclick="goToStage('stage-envelope')">Keep going &rarr;</button>
   </section>
 
   <!-- STAGE 6: SEALED ENVELOPE -->
-  <section id="stage-envelope" class="stage">
-    <h2 style="font-family:'Playfair Display',serif; color:#8c4a27; font-size:1.8rem;">One Last Note</h2>
-    <p style="font-size:0.9rem; color:#7a5c48;">Tap the wax seal to open</p>
-    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
-      <div class="envelope-flap"></div>
-      <div class="wax-seal">&#10084;</div>
+  <section id="stage-envelope" class="stage cosmic">
+    <div class="starfield"></div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">One last thing...</h2>
+    <p style="font-size:0.85rem; color:#cbbad6; margin-top:4px; z-index:2;">Tap the wax seal to open your letter</p>
+    <div class="envelope-box" id="envelope-box" onclick="openLetter()">
+      <div class="env-flap"></div>
+      <div class="env-seal">&#10084;</div>
     </div>
-    <div class="letter-modal" id="letter-modal">
-      <div class="letter-paper">
-        <h3 id="letter-greeting">Dear Special One,</h3>
-        <p id="letter-body"></p>
-        <button class="btn" style="width:100%;" onclick="finishExperience()">Continue &rarr;</button>
+
+    <div class="letter-overlay" id="letter-overlay">
+      <div class="letter-sheet">
+        <h3 id="letter-title">Dear My Love,</h3>
+        <p id="letter-text"></p>
+        <button class="btn" style="width:100%;" onclick="closeLetterAndNext()">Continue &rarr;</button>
       </div>
     </div>
   </section>
 
-  <!-- STAGE 7: FINALE -->
-  <section id="stage-finale" class="stage">
-    <img class="finale-gif" id="finale-media" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenV3Z3p5eG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Celebration">
-    <h1 id="finale-headline">HAPPY BIRTHDAY!</h1>
-    <p style="margin-top:8px; color:#6d4c58;">Wishing you endless happiness today and always.</p>
-    <button class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
+  <!-- STAGE 7: CUTE VIDEO CLIP FRAME -->
+  <section id="stage-video" class="stage cosmic">
+    <div class="starfield"></div>
+    <div class="video-card" id="video-card">
+      <div class="bunting"></div>
+      <!-- Populated automatically from CONFIG.videoFile or fallback GIF -->
+    </div>
+    <button class="skip-link" onclick="goToStage('stage-finale')">Skip &rsaquo;</button>
+  </section>
+
+  <!-- STAGE 8: FINALE -->
+  <section id="stage-finale" class="stage cosmic">
+    <div class="starfield"></div>
+    <h1 id="finale-title">HAPPY 1ST<br>ANNIVERSARY!</h1>
+    <img class="finale-sticker" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenV3Z3p5eG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Love">
+    <p id="finale-footer" style="font-size:0.9rem; color:#e2d4eb; z-index:2;">Made with love, just for you &hearts;</p>
+    <button class="btn" onclick="celebrateBurst()">Celebrate Again 🎉</button>
   </section>
 
 <script>
-  /* =================================================================
-     CUSTOMIZE YOUR SURPRISE CONTENT RIGHT HERE
-     ================================================================= */
+  /* =====================================================================
+     CUSTOMIZE ALL YOUR NAMES, PHOTOS, VIDEO & MESSAGES HERE
+     ===================================================================== */
   const CONFIG = {
-    recipientName: "Aarav", // Change to their name
-    occasionHeadline: "Happy Birthday, Aarav!",
-    finaleHeadline: "HAPPY BIRTHDAY AARAV!",
+    partnerName: "My Love",
+    treeHeadline: "Happy 1st Anniversary, My Love!",
+    treeSubline: "365 days of laughter, love, and building our forever.",
+    cakeWishTitle: "Happy 1st Anniversary! Make a wish ✨",
     reasons: [
-      "Reason #1: You always remember the little things everyone else forgets.",
-      "Reason #2: Your laugh instantly makes even the longest days feel lighter.",
-      "Reason #3: You show up wholeheartedly for the people you care about.",
-      "Reason #4: Every ordinary plan turns into a favorite memory with you.",
-      "Reason #5: You inspire me every single day just by being yourself."
+      "You remember the smallest details that make me smile.",
+      "Every ordinary day with you feels like my favorite adventure.",
+      "Your patience, kindness, and laugh make our home feel warm.",
+      "Through every high and low this year, you were my safe place.",
+      "Marrying you was the easiest and best decision of my life."
     ],
     memories: [
       {
-        // Replace these URLs with your own photos (or relative paths like 'photo1.jpg')
-        img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&q=80",
-        caption: "Our favorite evening walk"
+        // Replace with your own photo filenames uploaded to GitHub (e.g., "photo1.jpg")
+        img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80",
+        caption: "Where our forever began ♥"
       },
       {
-        img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80",
-        caption: "Unstoppable laughs that day"
+        img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80",
+        caption: "My favorite smile in the world"
       },
       {
-        img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&q=80",
-        caption: "Here's to many more adventures"
+        img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&q=80",
+        caption: "365 days down, a lifetime to go"
       }
     ],
-    letterGreeting: "Dearest Aarav,",
-    letterBody: `Happy Birthday! I wanted to make something a little different this year to remind you how much you mean to me.\n\nThank you for every shared laugh, every late-night conversation, and for always being someone I can count on. May this year bring you everything you've been working toward and more.\n\nWith lots of love,\nYours always`
+    letterGreeting: "Dearest Partner,",
+    letterBody: `One whole year ago, we started this beautiful chapter together—and every single day since has shown me how lucky I am to call you mine.\n\nThank you for your endless love, your late-night talks, and for turning simple moments into my favorite memories. Here is to our first anniversary and all the years waiting ahead of us.\n\nHappy 1st Marriage Anniversary!\n\nWith all my love,\nYours always`,
+    // Optional: Upload a short vertical MP4 (e.g., "clip.mp4") to GitHub and write its filename here.
+    // Leave as "" to automatically show a cute celebration GIF instead.
+    videoFile: "",
+    finaleHeadline: "HAPPY 1ST\nANNIVERSARY!",
+    finaleSubtext: "Made with love, just for you ♥"
   };
 
-  /* =================================================================
-     INITIALIZE CONTENT
-     ================================================================= */
-  document.getElementById('display-title').textContent = CONFIG.occasionHeadline;
-  document.getElementById('finale-headline').textContent = CONFIG.finaleHeadline;
-  document.getElementById('letter-greeting').textContent = CONFIG.letterGreeting;
-  document.getElementById('letter-body').textContent = CONFIG.letterBody;
+  /* Apply Text Config */
+  document.getElementById('tree-headline').textContent = CONFIG.treeHeadline;
+  document.getElementById('tree-subline').textContent = CONFIG.treeSubline;
+  document.getElementById('letter-title').textContent = CONFIG.letterGreeting;
+  document.getElementById('finale-title').innerHTML = CONFIG.finaleHeadline.replace('\n', '<br>');
+  document.getElementById('finale-footer').textContent = CONFIG.finaleSubtext;
 
-  function goToStage(stageId) {
+  function celebrateBurst() {
+    confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } });
+  }
+
+  function goToStage(id) {
     document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
-    document.getElementById(stageId).classList.add('active');
-    if (stageId === 'stage-tree') startHeartTree();
+    document.getElementById(id).classList.add('active');
+
+    if (id === 'stage-tree') startGrowingTree();
+    if (id === 'stage-cake') startCakeAssembly();
+    if (id === 'stage-video') startVideoStage();
+    if (id === 'stage-finale') celebrateBurst();
   }
 
-  function launchConfetti() {
-    confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
-  }
-
-  /* =================================================================
-     STAGE 1: INTERACTIVE BOW & ARROW PHYSICS
-     ================================================================= */
+  /* =====================================================================
+     STAGE 1: BOW & ARROW + HEART DISAPPEARS INTO TINY STARS + BANNER
+     ===================================================================== */
   const bowCanvas = document.getElementById('bow-canvas');
   const bCtx = bowCanvas.getContext('2d');
-  let bw, bh, bowPos, targetPos, isDragging = false, dragPos = null, arrow = null, hitTriggered = false;
+  let bw, bh, bowPos, targetPos, isDragging = false, dragPos = null, arrow = null;
+  let heartAlive = true, starParticles = [];
 
   function resizeBow() {
     bw = bowCanvas.width = window.innerWidth;
     bh = bowCanvas.height = window.innerHeight;
-    bowPos = { x: bw * 0.5, y: bh * 0.76 };
-    targetPos = { x: bw * 0.5, y: bh * 0.30, r: 34 };
+    bowPos = { x: bw * 0.5, y: bh * 0.75 };
+    targetPos = { x: bw * 0.5, y: bh * 0.30 };
   }
   window.addEventListener('resize', resizeBow);
   resizeBow();
 
-  function drawHeart(ctx, x, y, size, color) {
+  function drawGlossyHeart(ctx, x, y, size, color1, color2) {
     ctx.save();
     ctx.translate(x, y);
-    ctx.fillStyle = color;
+    const grad = ctx.createRadialGradient(-size * 0.25, -size * 0.35, size * 0.1, 0, 0, size * 1.2);
+    grad.addColorStop(0, color1);
+    grad.addColorStop(1, color2);
+    ctx.fillStyle = grad;
+    ctx.shadowColor = 'rgba(255, 59, 107, 0.35)';
+    ctx.shadowBlur = 18;
     ctx.beginPath();
-    ctx.moveTo(0, size * 0.3);
-    ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.5);
-    ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+    ctx.moveTo(0, size * 0.35);
+    ctx.bezierCurveTo(-size * 1.1, -size * 0.45, -size * 0.55, -size * 1.25, 0, -size * 0.5);
+    ctx.bezierCurveTo(size * 0.55, -size * 1.25, size * 1.1, -size * 0.45, 0, size * 0.35);
     ctx.fill();
     ctx.restore();
   }
 
-  function updateBow() {
-    bCtx.clearRect(0, 0, bw, bh);
-
-    // Floating heart target
-    const floatY = targetPos.y + Math.sin(Date.now() / 350) * 10;
-    drawHeart(bCtx, targetPos.x, floatY, 36, '#ff4d79');
-
-    // Bow limbs
-    bCtx.strokeStyle = '#8d5b4c';
-    bCtx.lineWidth = 6;
-    bCtx.lineCap = 'round';
-    bCtx.beginPath();
-    bCtx.arc(bowPos.x, bowPos.y + 35, 65, Math.PI * 1.15, Math.PI * 1.85);
-    bCtx.stroke();
-
-    // Bowstring
-    const leftTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 65, y: bowPos.y + 35 + Math.sin(Math.PI * 1.15) * 65 };
-    const rightTip = { x: bowPos.x + Math.cos(Math.PI * 1.85) * 65, y: bowPos.y + 35 + Math.sin(Math.PI * 1.85) * 65 };
-    const pullPoint = isDragging && dragPos ? dragPos : { x: bowPos.x, y: bowPos.y - 22 };
-
-    bCtx.strokeStyle = '#555';
-    bCtx.lineWidth = 2;
-    bCtx.beginPath();
-    bCtx.moveTo(leftTip.x, leftTip.y);
-    bCtx.lineTo(pullPoint.x, pullPoint.y);
-    bCtx.lineTo(rightTip.x, rightTip.y);
-    bCtx.stroke();
-
-    // Arrow resting or flying
-    if (!arrow) {
-      const angle = isDragging && dragPos
-        ? Math.atan2(bowPos.y - 22 - dragPos.y, bowPos.x - dragPos.x)
-        : -Math.PI / 2;
-      drawArrow(pullPoint.x, pullPoint.y, angle);
-    } else {
-      arrow.x += arrow.vx;
-      arrow.y += arrow.vy;
-      arrow.vy += 0.15; // slight gravity
-      const angle = Math.atan2(arrow.vy, arrow.vx);
-      drawArrow(arrow.x, arrow.y, angle);
-
-      // Check collision with heart
-      const dist = Math.hypot(arrow.x - targetPos.x, arrow.y - floatY);
-      if (dist < 42 && !hitTriggered) {
-        hitTriggered = true;
-        launchConfetti();
-        setTimeout(() => goToStage('stage-tree'), 700);
-      }
-      if (arrow.y < -50 || arrow.x < -50 || arrow.x > bw + 50 || arrow.y > bh + 50) {
-        arrow = null;
-      }
+  function drawTinyStar(ctx, x, y, r, alpha, color) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
+      ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.42), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.42));
     }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 
-    if (document.getElementById('stage-bow').classList.contains('active')) {
-      requestAnimationFrame(updateBow);
+  function spawnHeartStars(cx, cy) {
+    const colors = ['#ff3b6b', '#ff8fab', '#ffd166', '#ffffff', '#ff758f'];
+    for (let i = 0; i < 48; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.5 + Math.random() * 5.5;
+      starParticles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1,
+        size: 4 + Math.random() * 6,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
     }
   }
 
-  function drawArrow(x, y, angle) {
+  function drawBowArrow(x, y, angle) {
     bCtx.save();
     bCtx.translate(x, y);
     bCtx.rotate(angle);
-    bCtx.strokeStyle = '#5c3a21';
+    bCtx.strokeStyle = '#6d3b2e';
     bCtx.lineWidth = 3;
     bCtx.beginPath();
-    bCtx.moveTo(-25, 0);
-    bCtx.lineTo(35, 0);
+    bCtx.moveTo(-26, 0);
+    bCtx.lineTo(36, 0);
     bCtx.stroke();
-    // Heart arrowhead
+    // Fletching feathers
     bCtx.fillStyle = '#ff4d79';
     bCtx.beginPath();
-    bCtx.moveTo(42, 0);
-    bCtx.lineTo(30, -6);
-    bCtx.lineTo(30, 6);
+    bCtx.moveTo(-26, 0); bCtx.lineTo(-34, -6); bCtx.lineTo(-20, 0);
+    bCtx.moveTo(-26, 0); bCtx.lineTo(-34, 6); bCtx.lineTo(-20, 0);
+    bCtx.fill();
+    // Tip
+    bCtx.beginPath();
+    bCtx.moveTo(44, 0); bCtx.lineTo(31, -6); bCtx.lineTo(31, 6);
     bCtx.closePath();
     bCtx.fill();
     bCtx.restore();
   }
 
-  function getPointer(e) {
-    const t = e.touches ? e.touches[0] : e;
-    return { x: t.clientX, y: t.clientY };
+  function loopBow() {
+    bCtx.clearRect(0, 0, bw, bh);
+    const floatY = targetPos.y + Math.sin(Date.now() / 360) * 9;
+
+    // Draw Heart OR Tiny Exploding Stars
+    if (heartAlive) {
+      drawGlossyHeart(bCtx, targetPos.x, floatY, 40, '#ff758f', '#d90429');
+    } else {
+      starParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha -= 0.018;
+        drawTinyStar(bCtx, p.x, p.y, p.size, p.alpha, p.color);
+      });
+    }
+
+    // Draw Bow Arc
+    bCtx.strokeStyle = '#9c2c46';
+    bCtx.lineWidth = 5.5;
+    bCtx.lineCap = 'round';
+    bCtx.beginPath();
+    bCtx.arc(bowPos.x, bowPos.y + 34, 64, Math.PI * 1.15, Math.PI * 1.85);
+    bCtx.stroke();
+
+    const lTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 64, y: bowPos.y + 34 + Math.sin(Math.PI * 1.15) * 64 };
+    const rTip = { x: bowPos.x + Math.cos(Math.PI * 1.85) * 64, y: bowPos.y + 34 + Math.sin(Math.PI * 1.85) * 64 };
+    const pull = isDragging && dragPos ? dragPos : { x: bowPos.x, y: bowPos.y - 22 };
+
+    bCtx.strokeStyle = '#7a5c64';
+    bCtx.lineWidth = 1.8;
+    bCtx.beginPath();
+    bCtx.moveTo(lTip.x, lTip.y);
+    bCtx.lineTo(pull.x, pull.y);
+    bCtx.lineTo(rTip.x, rTip.y);
+    bCtx.stroke();
+
+    if (!arrow && heartAlive) {
+      const ang = isDragging && dragPos
+        ? Math.atan2(bowPos.y - 22 - dragPos.y, bowPos.x - dragPos.x)
+        : -Math.PI / 2;
+      drawBowArrow(pull.x, pull.y, ang);
+    } else if (arrow) {
+      arrow.x += arrow.vx;
+      arrow.y += arrow.vy;
+      arrow.vy += 0.14;
+      drawBowArrow(arrow.x, arrow.y, Math.atan2(arrow.vy, arrow.vx));
+
+      if (heartAlive && Math.hypot(arrow.x - targetPos.x, arrow.y - floatY) < 46) {
+        heartAlive = false;
+        arrow = null;
+        spawnHeartStars(targetPos.x, floatY);
+        celebrateBurst();
+
+        // Show "Happy Marriage Anniversary" Banner, then Growing Tree
+        setTimeout(() => {
+          goToStage('stage-banner');
+          setTimeout(() => goToStage('stage-tree'), 2600);
+        }, 750);
+      } else if (arrow.y < -60 || arrow.x < -60 || arrow.x > bw + 60 || arrow.y > bh + 60) {
+        arrow = null;
+      }
+    }
+
+    if (document.getElementById('stage-bow').classList.contains('active')) {
+      requestAnimationFrame(loopBow);
+    }
   }
 
   bowCanvas.addEventListener('pointerdown', e => {
-    if (arrow) return;
-    const p = getPointer(e);
-    if (Math.hypot(p.x - bowPos.x, p.y - bowPos.y) < 120) {
+    if (arrow || !heartAlive) return;
+    if (Math.hypot(e.clientX - bowPos.x, e.clientY - bowPos.y) < 130) {
       isDragging = true;
-      dragPos = p;
+      dragPos = { x: e.clientX, y: e.clientY };
     }
   });
   bowCanvas.addEventListener('pointermove', e => {
     if (!isDragging) return;
-    const p = getPointer(e);
-    const dx = p.x - bowPos.x;
-    const dy = p.y - (bowPos.y - 22);
-    const dist = Math.min(Math.hypot(dx, dy), 90);
+    const dx = e.clientX - bowPos.x;
+    const dy = e.clientY - (bowPos.y - 22);
+    const dist = Math.min(Math.hypot(dx, dy), 92);
     const ang = Math.atan2(dy, dx);
     dragPos = { x: bowPos.x + Math.cos(ang) * dist, y: (bowPos.y - 22) + Math.sin(ang) * dist };
   });
@@ -670,120 +1007,243 @@
     isDragging = false;
     const dx = bowPos.x - dragPos.x;
     const dy = (bowPos.y - 22) - dragPos.y;
-    if (Math.hypot(dx, dy) > 15) {
-      arrow = { x: dragPos.x, y: dragPos.y, vx: dx * 0.24, vy: dy * 0.24 };
+    if (Math.hypot(dx, dy) > 16) {
+      arrow = { x: dragPos.x, y: dragPos.y, vx: dx * 0.25, vy: dy * 0.25 };
     }
     dragPos = null;
   });
-  updateBow();
+  loopBow();
 
-  /* =================================================================
-     STAGE 2: BLOOMING HEART TREE
-     ================================================================= */
-  function startHeartTree() {
+  /* =====================================================================
+     STAGE 2: BOTTOM-UP GROWING TREE + LUSH POP-IN HEARTS
+     ===================================================================== */
+  function startGrowingTree() {
     const canvas = document.getElementById('tree-canvas');
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, 360, 360);
+    const W = canvas.width, H = canvas.height;
 
-    // Draw Trunk & Branches
-    ctx.strokeStyle = '#6d4c41';
-    ctx.lineCap = 'round';
-    function branch(x, y, len, angle, width, depth) {
+    // Precompute recursive branch segments sorted by depth (bottom to top)
+    const segments = [];
+    function planBranch(x, y, len, angle, width, depth) {
       if (depth === 0) return;
       const x2 = x + len * Math.cos(angle);
       const y2 = y + len * Math.sin(angle);
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      branch(x2, y2, len * 0.75, angle - 0.42, width * 0.7, depth - 1);
-      branch(x2, y2, len * 0.75, angle + 0.42, width * 0.7, depth - 1);
+      segments.push({ x1: x, y1: y, x2, y2, width, depth, progress: 0 });
+      planBranch(x2, y2, len * 0.76, angle - 0.40, width * 0.72, depth - 1);
+      planBranch(x2, y2, len * 0.76, angle + 0.40, width * 0.72, depth - 1);
     }
-    branch(180, 340, 75, -Math.PI / 2, 12, 5);
+    planBranch(W * 0.5, H - 15, 78, -Math.PI / 2, 13, 5);
+    segments.sort((a, b) => b.depth - a.depth);
 
-    // Bloom hearts progressively
-    const colors = ['#ff4d79', '#ff758f', '#ff8fa3', '#ffb3c1', '#c9184a'];
-    let count = 0;
-    const bloomInterval = setInterval(() => {
-      for (let i = 0; i < 6; i++) {
-        const t = Math.random() * Math.PI * 2;
-        const r = Math.sqrt(Math.random());
-        // Heart-shaped canopy distribution
-        const hx = 16 * Math.pow(Math.sin(t), 3) * r * 6.5 + 180;
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * 6.5 + 155;
-        const size = 6 + Math.random() * 7;
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        drawHeart(ctx, hx, hy, size, color);
+    // Precompute 165 larger heart leaves arranged in a lush heart-shaped canopy
+    const palette = ['#ff2a5f', '#ff4d79', '#ff758f', '#ff8fa3', '#ffb3c1', '#e01145'];
+    const leaves = [];
+    for (let i = 0; i < 165; i++) {
+      const t = Math.random() * Math.PI * 2;
+      const r = Math.pow(Math.random(), 0.48); // fuller outer canopy
+      const hx = 16 * Math.pow(Math.sin(t), 3) * r * 7.2 + W * 0.5;
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * 7.2 + 150;
+      leaves.push({
+        x: hx,
+        y: hy,
+        targetSize: 10 + Math.random() * 8, // noticeably larger hearts
+        scale: 0,
+        delay: i * 0.45,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+
+    let currentDepth = 5;
+    let frame = 0;
+    let textShown = false;
+
+    function animateTree() {
+      ctx.clearRect(0, 0, W, H);
+      let activeDepthGrowing = false;
+
+      // 1. Draw Branches growing smoothly from bottom up
+      ctx.strokeStyle = '#5c3a2e';
+      ctx.lineCap = 'round';
+      segments.forEach(seg => {
+        if (seg.depth > currentDepth) {
+          ctx.lineWidth = seg.width;
+          ctx.beginPath();
+          ctx.moveTo(seg.x1, seg.y1);
+          ctx.lineTo(seg.x2, seg.y2);
+          ctx.stroke();
+        } else if (seg.depth === currentDepth) {
+          seg.progress = Math.min(1, seg.progress + 0.085);
+          if (seg.progress < 1) activeDepthGrowing = true;
+          ctx.lineWidth = seg.width;
+          ctx.beginPath();
+          ctx.moveTo(seg.x1, seg.y1);
+          ctx.lineTo(seg.x1 + (seg.x2 - seg.x1) * seg.progress, seg.y1 + (seg.y2 - seg.y1) * seg.progress);
+          ctx.stroke();
+        }
+      });
+
+      if (!activeDepthGrowing && currentDepth > 0) {
+        currentDepth--;
       }
-      count++;
-      if (count > 28) clearInterval(bloomInterval);
-    }, 50);
+
+      // 2. Once branches reach the top, pop in the larger heart leaves
+      if (currentDepth <= 1) {
+        if (!textShown) {
+          textShown = true;
+          document.getElementById('tree-copy').classList.add('visible');
+        }
+        frame++;
+        leaves.forEach(leaf => {
+          if (frame > leaf.delay) {
+            // Elastic pop-in scale
+            if (leaf.scale < 1) {
+              leaf.scale = Math.min(1, leaf.scale + 0.09);
+            }
+            const bounce = leaf.scale < 1 ? Math.sin(leaf.scale * Math.PI) * 0.22 : 0;
+            const sz = leaf.targetSize * (leaf.scale + bounce);
+            drawSimpleHeart(ctx, leaf.x, leaf.y, sz, leaf.color);
+          }
+        });
+      }
+
+      if (document.getElementById('stage-tree').classList.contains('active')) {
+        requestAnimationFrame(animateTree);
+      }
+    }
+    animateTree();
   }
 
-  /* =================================================================
-     STAGE 3: BLOW OUT CANDLE
-     ================================================================= */
-  let candleBlown = false;
-  function blowCandle() {
-    if (candleBlown) return;
-    candleBlown = true;
-    document.getElementById('candle-flame').classList.add('out');
-    document.getElementById('cake-prompt').textContent = "Wish Made! ✨";
-    document.getElementById('cake-sub').textContent = "May every single wish come true";
-    document.getElementById('cake-next-btn').style.display = 'inline-block';
-    launchConfetti();
+  function drawSimpleHeart(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s, -s * 0.45, -s * 0.5, -s * 1.15, 0, -s * 0.45);
+    ctx.bezierCurveTo(s * 0.5, -s * 1.15, s, -s * 0.45, 0, s * 0.35);
+    ctx.fill();
+    ctx.restore();
   }
 
-  /* =================================================================
-     STAGE 4: POP THE BALLOONS
-     ================================================================= */
+  /* =====================================================================
+     STAGE 3: STEP-BY-STEP CAKE ASSEMBLY & SHARP SWAYING TORCH FLAME
+     ===================================================================== */
+  let cakeReadyToBlow = false;
+  let flameBlown = false;
+
+  function startCakeAssembly() {
+    setTimeout(() => document.getElementById('cake-plate').classList.add('show'), 250);
+    setTimeout(() => document.getElementById('cake-base').classList.add('drop'), 750);
+    setTimeout(() => document.getElementById('cake-top').classList.add('drop'), 1350);
+    setTimeout(() => {
+      document.getElementById('cream-base').classList.add('spread');
+      document.getElementById('cream-top').classList.add('spread');
+    }, 1950);
+    setTimeout(() => document.getElementById('cake-candle').classList.add('drop'), 2500);
+    setTimeout(() => {
+      document.getElementById('torch-flame').classList.add('lit');
+      document.getElementById('cake-title').textContent = CONFIG.cakeWishTitle;
+      document.getElementById('cake-hint').textContent = "Tap the flame to blow out the candle";
+      cakeReadyToBlow = true;
+    }, 3050);
+  }
+
+  function blowOutFlame() {
+    if (!cakeReadyToBlow || flameBlown) return;
+    flameBlown = true;
+    document.getElementById('torch-flame').classList.add('blown');
+    document.getElementById('cake-title').textContent = "Wish Made! May it come true ✨";
+    document.getElementById('cake-hint').textContent = "Cheers to our 1st year together";
+    document.getElementById('cake-continue').style.display = 'inline-block';
+    celebrateBurst();
+  }
+
+  /* =====================================================================
+     STAGE 4: POP BALLOONS & STACK REASON CARDS
+     ===================================================================== */
   const balloonColors = ['#ff4d79', '#ff9f1c', '#2ec4b6', '#9b5de5', '#00bbf9'];
-  const balloonGrid = document.getElementById('balloon-grid');
-  let poppedCount = 0;
+  const balloonRow = document.getElementById('balloon-row');
+  const reasonsStack = document.getElementById('reasons-stack');
+  let poppedTotal = 0;
 
-  CONFIG.reasons.forEach((reason, idx) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'balloon-wrap';
-    wrap.innerHTML = `<div class="balloon" style="background:${balloonColors[idx % balloonColors.length]}">${idx + 1}</div>`;
-    wrap.onclick = () => {
-      if (wrap.classList.contains('popped')) return;
-      wrap.classList.add('popped');
-      document.getElementById('reason-box').textContent = reason;
-      confetti({ particleCount: 25, spread: 45, origin: { y: 0.5 } });
-      poppedCount++;
-      if (poppedCount === CONFIG.reasons.length) {
-        document.getElementById('balloon-next-btn').style.display = 'inline-block';
+  CONFIG.reasons.forEach((text, i) => {
+    const item = document.createElement('div');
+    item.className = 'balloon-item';
+    item.innerHTML = `<div class="balloon-body" style="background:${balloonColors[i % balloonColors.length]}">${i + 1}</div>`;
+    item.onclick = () => {
+      if (item.classList.contains('popped')) return;
+      item.classList.add('popped');
+      confetti({ particleCount: 28, spread: 50, origin: { y: 0.45 } });
+
+      const card = document.createElement('div');
+      card.className = 'reason-card';
+      card.innerHTML = `<small>REASON NO. ${i + 1}</small><p>${text}</p>`;
+      reasonsStack.appendChild(card);
+
+      poppedTotal++;
+      if (poppedTotal === CONFIG.reasons.length) {
+        document.getElementById('balloons-continue').style.display = 'inline-block';
       }
     };
-    balloonGrid.appendChild(wrap);
+    balloonRow.appendChild(item);
   });
 
-  /* =================================================================
+  /* =====================================================================
      STAGE 5: MEMORY LANE CAROUSEL
-     ================================================================= */
-  const carousel = document.getElementById('memory-carousel');
-  CONFIG.memories.forEach(item => {
+     ===================================================================== */
+  const track = document.getElementById('polaroid-track');
+  CONFIG.memories.forEach(m => {
     const card = document.createElement('div');
-    card.className = 'polaroid';
-    card.innerHTML = `<img src="${item.img}" alt="Memory"><p>${item.caption}</p>`;
-    carousel.appendChild(card);
+    card.className = 'polaroid-card';
+    card.innerHTML = `<img src="${m.img}" alt="Memory"><p>${m.caption}</p>`;
+    track.appendChild(card);
   });
 
-  /* =================================================================
-     STAGE 6 & 7: ENVELOPE & FINALE
-     ================================================================= */
-  function openEnvelope() {
-    document.getElementById('envelope').classList.add('open');
+  /* =====================================================================
+     STAGE 6: SEALED ENVELOPE & TYPEWRITER LETTER
+     ===================================================================== */
+  let letterTyped = false;
+  function openLetter() {
+    document.getElementById('envelope-box').classList.add('opened');
     setTimeout(() => {
-      document.getElementById('letter-modal').classList.add('show');
+      document.getElementById('letter-overlay').classList.add('visible');
+      if (!letterTyped) {
+        letterTyped = true;
+        typeWriter(CONFIG.letterBody, document.getElementById('letter-text'), 18);
+      }
     }, 550);
   }
 
-  function finishExperience() {
-    document.getElementById('letter-modal').classList.remove('show');
-    goToStage('stage-finale');
-    launchConfetti();
+  function typeWriter(text, el, speed) {
+    let idx = 0;
+    el.textContent = '';
+    const timer = setInterval(() => {
+      el.textContent += text.charAt(idx);
+      idx++;
+      if (idx >= text.length) clearInterval(timer);
+    }, speed);
+  }
+
+  function closeLetterAndNext() {
+    document.getElementById('letter-overlay').classList.remove('visible');
+    goToStage('stage-video');
+  }
+
+  /* =====================================================================
+     STAGE 7: DECORATED VIDEO FRAME
+     ===================================================================== */
+  function startVideoStage() {
+    const container = document.getElementById('video-card');
+    if (CONFIG.videoFile && CONFIG.videoFile.trim() !== "") {
+      container.innerHTML = `<div class="bunting"></div><video src="${CONFIG.videoFile}" autoplay playsinline muted onended="goToStage('stage-finale')"></video>`;
+    } else {
+      container.innerHTML = `<div class="bunting"></div><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oriO0OEd9QIDdllqo/giphy.gif" alt="Cute Celebration">`;
+      setTimeout(() => {
+        if (document.getElementById('stage-video').classList.contains('active')) {
+          goToStage('stage-finale');
+        }
+      }, 4500);
+    }
   }
 </script>
 </body>
