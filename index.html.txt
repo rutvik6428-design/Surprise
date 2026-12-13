@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>A Little Surprise For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --pink-bg: #fff0f5;
+    --pink-accent: #ff4d79;
+    --pink-soft: #ffb3c6;
+    --dark-bg: #0f0c1d;
+    --gold: #f5c542;
+    --text-dark: #2d1e2f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: var(--pink-bg);
+    color: var(--text-dark);
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stage.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .btn {
+    margin-top: 24px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    background: var(--pink-accent);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+  }
+
+  /* STAGE 1: BOW & ARROW */
+  #stage-bow {
+    background: radial-gradient(circle at center, #fff5f8 0%, #ffe3ec 100%);
+  }
+  #bow-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+  .bow-hint {
+    position: absolute;
+    top: 10%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .bow-hint h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--pink-accent);
+  }
+  .bow-hint p {
+    font-size: 0.95rem;
+    color: #7a5c68;
+    margin-top: 6px;
+  }
+
+  /* STAGE 2: BLOOMING HEART TREE */
+  #stage-tree {
+    background: linear-gradient(180deg, #fff5f8 0%, #ffe6ee 100%);
+  }
+  #tree-canvas {
+    max-width: 100%;
+    height: 360px;
+  }
+  .tree-text h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #9e6b7b;
+  }
+  .tree-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--pink-accent);
+    margin: 6px 0;
+  }
+
+  /* STAGE 3: INTERACTIVE CAKE */
+  #stage-cake {
+    background: radial-gradient(circle at bottom, #1e1638 0%, #090612 100%);
+    color: white;
+  }
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .cake-container {
+    position: relative;
+    margin-top: 60px;
+    cursor: pointer;
+  }
+  .candle {
+    width: 14px;
+    height: 48px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff4d79 6px, #ff4d79 12px);
+    margin: 0 auto;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  .flame {
+    width: 18px;
+    height: 28px;
+    background: radial-gradient(circle at 50% 80%, #fff 10%, #ffeb3b 45%, #ff9800 80%, transparent 100%);
+    border-radius: 50% 50% 35% 35%;
+    position: absolute;
+    top: -30px;
+    left: -2px;
+    box-shadow: 0 0 25px #ff9800, 0 0 50px #ffeb3b;
+    animation: flicker 0.15s infinite alternate;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .flame.out {
+    opacity: 0;
+    transform: scale(0.1) translateY(-15px);
+  }
+  @keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.06) rotate(2deg); }
+  }
+  .tier-top {
+    width: 140px;
+    height: 55px;
+    background: #ff8fa3;
+    border-radius: 12px 12px 0 0;
+    margin: 0 auto;
+    position: relative;
+    border-top: 8px solid #fff0f3;
+  }
+  .tier-bottom {
+    width: 210px;
+    height: 70px;
+    background: #ff4d79;
+    border-radius: 14px 14px 6px 6px;
+    margin: 0 auto;
+    border-top: 10px solid #fff0f3;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+  }
+  .plate {
+    width: 250px;
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    margin: 0 auto;
+  }
+
+  /* STAGE 4: POP THE BALLOONS */
+  #stage-balloons {
+    background: linear-gradient(180deg, #fdfbfb 0%, #ebedee 100%);
+  }
+  .balloon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px 0;
+    max-width: 420px;
+  }
+  .balloon-wrap {
+    position: relative;
+    width: 75px;
+    height: 95px;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+  }
+  .balloon-wrap:nth-child(even) { animation-delay: 1.2s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .balloon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    box-shadow: inset -8px -8px 16px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    background: #aaa;
+  }
+  .balloon-wrap.popped .balloon {
+    transform: scale(1.4);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .reason-box {
+    min-height: 75px;
+    max-width: 380px;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+  }
+
+  /* STAGE 5: MEMORY LANE POLAROIDS */
+  #stage-memories {
+    background: #fff8f0;
+  }
+  .carousel {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px 10px;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .polaroid {
+    flex: 0 0 240px;
+    scroll-snap-align: center;
+    background: white;
+    padding: 12px 12px 24px 12px;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    transform: rotate(-1.5deg);
+  }
+  .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+  .polaroid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #eee;
+  }
+  .polaroid p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    margin-top: 12px;
+    color: #333;
+  }
+
+  /* STAGE 6: SEALED ENVELOPE */
+  #stage-envelope {
+    background: radial-gradient(circle, #fff3e6 0%, #ffe0cc 100%);
+  }
+  .envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #e6b85c;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    cursor: pointer;
+    margin-top: 30px;
+    transition: transform 0.3s;
+  }
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #d4a03d;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+  }
+  .envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+  .wax-seal {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background: #c92a2a;
+    border-radius: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffd8a8;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: opacity 0.3s;
+  }
+  .envelope-wrapper.open .wax-seal { opacity: 0; }
+  .letter-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    z-index: 10;
+  }
+  .letter-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .letter-paper {
+    background: #fffdf9;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px 24px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    text-align: left;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .letter-paper h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink-accent);
+    margin-bottom: 12px;
+  }
+  .letter-paper p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #444;
+    white-space: pre-line;
+  }
+
+  /* STAGE 7: FINALE */
+  #stage-finale {
+    background: radial-gradient(circle, #fff0f5 0%, #ffc2d1 100%);
+  }
+  .finale-gif {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(255, 77, 121, 0.25);
+    margin-bottom: 20px;
+  }
+  #stage-finale h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: var(--pink-accent);
+  }
+</style>
+</head>
+<body>
+
+  <!-- STAGE 1: BOW & ARROW -->
+  <section id="stage-bow" class="stage active">
+    <div class="bow-hint">
+      <h1>a little something, for you</h1>
+      <p>Pull back the bow and aim at the heart</p>
+    </div>
+    <canvas id="bow-canvas"></canvas>
+  </section>
+
+  <!-- STAGE 2: BLOOMING HEART TREE -->
+  <section id="stage-tree" class="stage">
+    <canvas id="tree-canvas" width="360" height="360"></canvas>
+    <div class="tree-text">
+      <h2>It's officially your day</h2>
+      <h1 id="display-title">Happy Birthday!</h1>
+      <p style="color:#7a5c68; font-size:0.9rem;">Made something special just for you</p>
+    </div>
+    <button class="btn" onclick="goToStage('stage-cake')">Next &rarr;</button>
+  </section>
+
+  <!-- STAGE 3: INTERACTIVE CAKE -->
+  <section id="stage-cake" class="stage">
+    <div class="stars"></div>
+    <h2 id="cake-prompt" style="font-family:'Playfair Display',serif; font-size:1.8rem;">Make a wish!</h2>
+    <p id="cake-sub" style="color:#bbb; font-size:0.9rem; margin-top:6px;">Tap the candle flame to blow it out</p>
+    <div class="cake-container" onclick="blowCandle()">
+      <div class="candle"><div class="flame" id="candle-flame"></div></div>
+      <div class="tier-top"></div>
+      <div class="tier-bottom"></div>
+      <div class="plate"></div>
+    </div>
+    <button class="btn" id="cake-next-btn" style="display:none;" onclick="goToStage('stage-balloons')">Continue &rarr;</button>
+  </section>
+
+  <!-- STAGE 4: POP THE BALLOONS -->
+  <section id="stage-balloons" class="stage">
+    <h2 style="font-family:'Playfair Display',serif; color:var(--pink-accent); font-size:1.8rem;">Pop the Balloons</h2>
+    <p style="font-size:0.9rem; color:#666;">Tap each balloon to reveal a reason</p>
+    <div class="balloon-grid" id="balloon-grid"></div>
+    <div class="reason-box" id="reason-box">Tap any balloon above...</div>
+    <button class="btn" id="balloon-next-btn" style="display:none;" onclick="goToStage('stage-memories')">See Memories &rarr;</button>
+  </section>
+
+  <!-- STAGE 5: MEMORY LANE -->
+  <section id="stage-memories" class="stage">
+    <h2 style="font-family:'Playfair Display',serif; color:var(--pink-accent); font-size:1.8rem;">Memory Lane</h2>
+    <p style="font-size:0.85rem; color:#777;">Swipe through our favorite moments</p>
+    <div class="carousel" id="memory-carousel"></div>
+    <button class="btn" onclick="goToStage('stage-envelope')">Open Your Letter &rarr;</button>
+  </section>
+
+  <!-- STAGE 6: SEALED ENVELOPE -->
+  <section id="stage-envelope" class="stage">
+    <h2 style="font-family:'Playfair Display',serif; color:#8c4a27; font-size:1.8rem;">One Last Note</h2>
+    <p style="font-size:0.9rem; color:#7a5c48;">Tap the wax seal to open</p>
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">&#10084;</div>
+    </div>
+    <div class="letter-modal" id="letter-modal">
+      <div class="letter-paper">
+        <h3 id="letter-greeting">Dear Special One,</h3>
+        <p id="letter-body"></p>
+        <button class="btn" style="width:100%;" onclick="finishExperience()">Continue &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 7: FINALE -->
+  <section id="stage-finale" class="stage">
+    <img class="finale-gif" id="finale-media" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenV3Z3p5eG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Celebration">
+    <h1 id="finale-headline">HAPPY BIRTHDAY!</h1>
+    <p style="margin-top:8px; color:#6d4c58;">Wishing you endless happiness today and always.</p>
+    <button class="btn" onclick="launchConfetti()">Celebrate Again 🎉</button>
+  </section>
+
+<script>
+  /* =================================================================
+     CUSTOMIZE YOUR SURPRISE CONTENT RIGHT HERE
+     ================================================================= */
+  const CONFIG = {
+    recipientName: "Aarav", // Change to their name
+    occasionHeadline: "Happy Birthday, Aarav!",
+    finaleHeadline: "HAPPY BIRTHDAY AARAV!",
+    reasons: [
+      "Reason #1: You always remember the little things everyone else forgets.",
+      "Reason #2: Your laugh instantly makes even the longest days feel lighter.",
+      "Reason #3: You show up wholeheartedly for the people you care about.",
+      "Reason #4: Every ordinary plan turns into a favorite memory with you.",
+      "Reason #5: You inspire me every single day just by being yourself."
+    ],
+    memories: [
+      {
+        // Replace these URLs with your own photos (or relative paths like 'photo1.jpg')
+        img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&q=80",
+        caption: "Our favorite evening walk"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80",
+        caption: "Unstoppable laughs that day"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&q=80",
+        caption: "Here's to many more adventures"
+      }
+    ],
+    letterGreeting: "Dearest Aarav,",
+    letterBody: `Happy Birthday! I wanted to make something a little different this year to remind you how much you mean to me.\n\nThank you for every shared laugh, every late-night conversation, and for always being someone I can count on. May this year bring you everything you've been working toward and more.\n\nWith lots of love,\nYours always`
+  };
+
+  /* =================================================================
+     INITIALIZE CONTENT
+     ================================================================= */
+  document.getElementById('display-title').textContent = CONFIG.occasionHeadline;
+  document.getElementById('finale-headline').textContent = CONFIG.finaleHeadline;
+  document.getElementById('letter-greeting').textContent = CONFIG.letterGreeting;
+  document.getElementById('letter-body').textContent = CONFIG.letterBody;
+
+  function goToStage(stageId) {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    document.getElementById(stageId).classList.add('active');
+    if (stageId === 'stage-tree') startHeartTree();
+  }
+
+  function launchConfetti() {
+    confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+  }
+
+  /* =================================================================
+     STAGE 1: INTERACTIVE BOW & ARROW PHYSICS
+     ================================================================= */
+  const bowCanvas = document.getElementById('bow-canvas');
+  const bCtx = bowCanvas.getContext('2d');
+  let bw, bh, bowPos, targetPos, isDragging = false, dragPos = null, arrow = null, hitTriggered = false;
+
+  function resizeBow() {
+    bw = bowCanvas.width = window.innerWidth;
+    bh = bowCanvas.height = window.innerHeight;
+    bowPos = { x: bw * 0.5, y: bh * 0.76 };
+    targetPos = { x: bw * 0.5, y: bh * 0.30, r: 34 };
+  }
+  window.addEventListener('resize', resizeBow);
+  resizeBow();
+
+  function drawHeart(ctx, x, y, size, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.3);
+    ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.5);
+    ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function updateBow() {
+    bCtx.clearRect(0, 0, bw, bh);
+
+    // Floating heart target
+    const floatY = targetPos.y + Math.sin(Date.now() / 350) * 10;
+    drawHeart(bCtx, targetPos.x, floatY, 36, '#ff4d79');
+
+    // Bow limbs
+    bCtx.strokeStyle = '#8d5b4c';
+    bCtx.lineWidth = 6;
+    bCtx.lineCap = 'round';
+    bCtx.beginPath();
+    bCtx.arc(bowPos.x, bowPos.y + 35, 65, Math.PI * 1.15, Math.PI * 1.85);
+    bCtx.stroke();
+
+    // Bowstring
+    const leftTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 65, y: bowPos.y + 35 + Math.sin(Math.PI * 1.15) * 65 };
+    const rightTip = { x: bowPos.x + Math.cos(Math.PI * 1.85) * 65, y: bowPos.y + 35 + Math.sin(Math.PI * 1.85) * 65 };
+    const pullPoint = isDragging && dragPos ? dragPos : { x: bowPos.x, y: bowPos.y - 22 };
+
+    bCtx.strokeStyle = '#555';
+    bCtx.lineWidth = 2;
+    bCtx.beginPath();
+    bCtx.moveTo(leftTip.x, leftTip.y);
+    bCtx.lineTo(pullPoint.x, pullPoint.y);
+    bCtx.lineTo(rightTip.x, rightTip.y);
+    bCtx.stroke();
+
+    // Arrow resting or flying
+    if (!arrow) {
+      const angle = isDragging && dragPos
+        ? Math.atan2(bowPos.y - 22 - dragPos.y, bowPos.x - dragPos.x)
+        : -Math.PI / 2;
+      drawArrow(pullPoint.x, pullPoint.y, angle);
+    } else {
+      arrow.x += arrow.vx;
+      arrow.y += arrow.vy;
+      arrow.vy += 0.15; // slight gravity
+      const angle = Math.atan2(arrow.vy, arrow.vx);
+      drawArrow(arrow.x, arrow.y, angle);
+
+      // Check collision with heart
+      const dist = Math.hypot(arrow.x - targetPos.x, arrow.y - floatY);
+      if (dist < 42 && !hitTriggered) {
+        hitTriggered = true;
+        launchConfetti();
+        setTimeout(() => goToStage('stage-tree'), 700);
+      }
+      if (arrow.y < -50 || arrow.x < -50 || arrow.x > bw + 50 || arrow.y > bh + 50) {
+        arrow = null;
+      }
+    }
+
+    if (document.getElementById('stage-bow').classList.contains('active')) {
+      requestAnimationFrame(updateBow);
+    }
+  }
+
+  function drawArrow(x, y, angle) {
+    bCtx.save();
+    bCtx.translate(x, y);
+    bCtx.rotate(angle);
+    bCtx.strokeStyle = '#5c3a21';
+    bCtx.lineWidth = 3;
+    bCtx.beginPath();
+    bCtx.moveTo(-25, 0);
+    bCtx.lineTo(35, 0);
+    bCtx.stroke();
+    // Heart arrowhead
+    bCtx.fillStyle = '#ff4d79';
+    bCtx.beginPath();
+    bCtx.moveTo(42, 0);
+    bCtx.lineTo(30, -6);
+    bCtx.lineTo(30, 6);
+    bCtx.closePath();
+    bCtx.fill();
+    bCtx.restore();
+  }
+
+  function getPointer(e) {
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX, y: t.clientY };
+  }
+
+  bowCanvas.addEventListener('pointerdown', e => {
+    if (arrow) return;
+    const p = getPointer(e);
+    if (Math.hypot(p.x - bowPos.x, p.y - bowPos.y) < 120) {
+      isDragging = true;
+      dragPos = p;
+    }
+  });
+  bowCanvas.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const p = getPointer(e);
+    const dx = p.x - bowPos.x;
+    const dy = p.y - (bowPos.y - 22);
+    const dist = Math.min(Math.hypot(dx, dy), 90);
+    const ang = Math.atan2(dy, dx);
+    dragPos = { x: bowPos.x + Math.cos(ang) * dist, y: (bowPos.y - 22) + Math.sin(ang) * dist };
+  });
+  bowCanvas.addEventListener('pointerup', () => {
+    if (!isDragging || !dragPos) return;
+    isDragging = false;
+    const dx = bowPos.x - dragPos.x;
+    const dy = (bowPos.y - 22) - dragPos.y;
+    if (Math.hypot(dx, dy) > 15) {
+      arrow = { x: dragPos.x, y: dragPos.y, vx: dx * 0.24, vy: dy * 0.24 };
+    }
+    dragPos = null;
+  });
+  updateBow();
+
+  /* =================================================================
+     STAGE 2: BLOOMING HEART TREE
+     ================================================================= */
+  function startHeartTree() {
+    const canvas = document.getElementById('tree-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 360, 360);
+
+    // Draw Trunk & Branches
+    ctx.strokeStyle = '#6d4c41';
+    ctx.lineCap = 'round';
+    function branch(x, y, len, angle, width, depth) {
+      if (depth === 0) return;
+      const x2 = x + len * Math.cos(angle);
+      const y2 = y + len * Math.sin(angle);
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      branch(x2, y2, len * 0.75, angle - 0.42, width * 0.7, depth - 1);
+      branch(x2, y2, len * 0.75, angle + 0.42, width * 0.7, depth - 1);
+    }
+    branch(180, 340, 75, -Math.PI / 2, 12, 5);
+
+    // Bloom hearts progressively
+    const colors = ['#ff4d79', '#ff758f', '#ff8fa3', '#ffb3c1', '#c9184a'];
+    let count = 0;
+    const bloomInterval = setInterval(() => {
+      for (let i = 0; i < 6; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random());
+        // Heart-shaped canopy distribution
+        const hx = 16 * Math.pow(Math.sin(t), 3) * r * 6.5 + 180;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * 6.5 + 155;
+        const size = 6 + Math.random() * 7;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        drawHeart(ctx, hx, hy, size, color);
+      }
+      count++;
+      if (count > 28) clearInterval(bloomInterval);
+    }, 50);
+  }
+
+  /* =================================================================
+     STAGE 3: BLOW OUT CANDLE
+     ================================================================= */
+  let candleBlown = false;
+  function blowCandle() {
+    if (candleBlown) return;
+    candleBlown = true;
+    document.getElementById('candle-flame').classList.add('out');
+    document.getElementById('cake-prompt').textContent = "Wish Made! ✨";
+    document.getElementById('cake-sub').textContent = "May every single wish come true";
+    document.getElementById('cake-next-btn').style.display = 'inline-block';
+    launchConfetti();
+  }
+
+  /* =================================================================
+     STAGE 4: POP THE BALLOONS
+     ================================================================= */
+  const balloonColors = ['#ff4d79', '#ff9f1c', '#2ec4b6', '#9b5de5', '#00bbf9'];
+  const balloonGrid = document.getElementById('balloon-grid');
+  let poppedCount = 0;
+
+  CONFIG.reasons.forEach((reason, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'balloon-wrap';
+    wrap.innerHTML = `<div class="balloon" style="background:${balloonColors[idx % balloonColors.length]}">${idx + 1}</div>`;
+    wrap.onclick = () => {
+      if (wrap.classList.contains('popped')) return;
+      wrap.classList.add('popped');
+      document.getElementById('reason-box').textContent = reason;
+      confetti({ particleCount: 25, spread: 45, origin: { y: 0.5 } });
+      poppedCount++;
+      if (poppedCount === CONFIG.reasons.length) {
+        document.getElementById('balloon-next-btn').style.display = 'inline-block';
+      }
+    };
+    balloonGrid.appendChild(wrap);
+  });
+
+  /* =================================================================
+     STAGE 5: MEMORY LANE CAROUSEL
+     ================================================================= */
+  const carousel = document.getElementById('memory-carousel');
+  CONFIG.memories.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+    card.innerHTML = `<img src="${item.img}" alt="Memory"><p>${item.caption}</p>`;
+    carousel.appendChild(card);
+  });
+
+  /* =================================================================
+     STAGE 6 & 7: ENVELOPE & FINALE
+     ================================================================= */
+  function openEnvelope() {
+    document.getElementById('envelope').classList.add('open');
+    setTimeout(() => {
+      document.getElementById('letter-modal').classList.add('show');
+    }, 550);
+  }
+
+  function finishExperience() {
+    document.getElementById('letter-modal').classList.remove('show');
+    goToStage('stage-finale');
+    launchConfetti();
+  }
+</script>
+</body>
+</html>
