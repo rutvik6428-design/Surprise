@@ -94,6 +94,25 @@
   }
   .btn:active { transform: scale(0.95); }
 
+  /* Floating Music Button */
+  #music-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 50;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 143, 171, 0.45);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    color: #d91e4e;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    display: none;
+  }
+
   /* =========================================================
      STAGE 0: COUNTDOWN LOCK SCREEN (UNTIL 25 JAN 2027 00:00)
      ========================================================= */
@@ -851,6 +870,10 @@
 </head>
 <body>
 
+  <!-- BACKGROUND MP3 MUSIC & MUTE BUTTON -->
+  <audio id="bg-music" loop preload="auto"></audio>
+  <button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle music">🔊</button>
+
   <!-- STAGE 0: COUNTDOWN LOCK SCREEN -->
   <section id="stage-countdown" class="stage cosmic active">
     <div class="starfield"></div>
@@ -995,11 +1018,13 @@
 
 <script>
   /* =====================================================================
-     CUSTOMIZE ALL YOUR NAMES, PHOTOS, VIDEO & MESSAGES HERE
+     CUSTOMIZE ALL YOUR NAMES, PHOTOS, SONG, VIDEO & MESSAGES HERE
      ===================================================================== */
   const CONFIG = {
     // Exact unlock moment: 25 January 2027 at 00:00:00 AM IST
-    unlockTimestamp: new Date("2027-01-25T00:00:00+05:30").getTime(),
+    unlockTimestamp: new Date("2026-01-25T00:00:00+05:30").getTime(),
+    // Exact MP3 filename uploaded to your GitHub repo (e.g., "song.mp3" or "song.MP3")
+    songFile: "song.mp3",
     treeHeadline: "Happy 1st Anniversary,\nMy Love!",
     treeSubline: "365 days of laughter, love, and building our forever ✨",
     cakeWishTitle: "Happy 1st Anniversary! Make a wish ✨",
@@ -1034,12 +1059,38 @@
     finaleSubtext: "Made with love, just for you ♥"
   };
 
-  /* Apply Text Config */
+  /* Apply Text & Audio Config */
   document.getElementById('tree-headline').innerHTML = CONFIG.treeHeadline.replace('\n', '<br>');
   document.getElementById('tree-subline').textContent = CONFIG.treeSubline;
   document.getElementById('letter-title').textContent = CONFIG.letterGreeting;
   document.getElementById('finale-title').innerHTML = CONFIG.finaleHeadline.replace('\n', '<br>');
   document.getElementById('finale-footer').textContent = CONFIG.finaleSubtext;
+
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle');
+  if (CONFIG.songFile && CONFIG.songFile.trim() !== "") {
+    bgMusic.src = CONFIG.songFile;
+  }
+
+  function startMusic() {
+    if (!CONFIG.songFile || CONFIG.songFile.trim() === "") return;
+    if (!bgMusic.paused) return;
+    bgMusic.volume = 0.75;
+    bgMusic.play().then(() => {
+      musicBtn.style.display = 'block';
+      musicBtn.textContent = '🔊';
+    }).catch(() => {});
+  }
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.textContent = '🔊';
+    } else {
+      bgMusic.pause();
+      musicBtn.textContent = '🔇';
+    }
+  }
 
   function celebrateBurst() {
     confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } });
@@ -1082,7 +1133,6 @@
     const diff = CONFIG.unlockTimestamp - now;
 
     if (diff <= 0) {
-      // Automatically unlock immediately if date has arrived or passed
       unlockSurprise(countdownInterval !== null);
       return;
     }
@@ -1099,7 +1149,6 @@
     document.getElementById('cd-secs').textContent = pad2(secs);
   }
 
-  // Run immediately on page load so refresh never flickers or resets
   updateCountdown();
   if (!surpriseUnlocked) {
     countdownInterval = setInterval(updateCountdown, 1000);
@@ -1242,411 +1291,4 @@
     bCtx.arc(bowPos.x, bowPos.y + 34, 64, Math.PI * 1.15, Math.PI * 1.85);
     bCtx.stroke();
 
-    const lTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 64, y: bowPos.y + 34 + Math.sin(Math.PI * 1.15) * 64 };
-    const rTip = { x: bowPos.x + Math.cos(Math.PI * 1.85) * 64, y: bowPos.y + 34 + Math.sin(Math.PI * 1.85) * 64 };
-    const pull = isDragging && dragPos ? dragPos : { x: bowPos.x, y: bowPos.y - 22 };
-
-    bCtx.strokeStyle = '#7a5c64';
-    bCtx.lineWidth = 1.8;
-    bCtx.beginPath();
-    bCtx.moveTo(lTip.x, lTip.y);
-    bCtx.lineTo(pull.x, pull.y);
-    bCtx.lineTo(rTip.x, rTip.y);
-    bCtx.stroke();
-
-    if (!arrow && heartAlive) {
-      const ang = isDragging && dragPos
-        ? Math.atan2(bowPos.y - 22 - dragPos.y, bowPos.x - dragPos.x)
-        : -Math.PI / 2;
-      drawBowArrow(pull.x, pull.y, ang);
-    } else if (arrow) {
-      arrow.x += arrow.vx;
-      arrow.y += arrow.vy;
-      arrow.vy += 0.14;
-      drawBowArrow(arrow.x, arrow.y, Math.atan2(arrow.vy, arrow.vx));
-
-      if (heartAlive && Math.hypot(arrow.x - targetPos.x, arrow.y - floatY) < 46) {
-        heartAlive = false;
-        arrow = null;
-        spawnHeartStars(targetPos.x, floatY);
-        celebrateBurst();
-
-        setTimeout(() => {
-          goToStage('stage-banner');
-          setTimeout(() => goToStage('stage-tree'), 2600);
-        }, 750);
-      } else if (arrow.y < -60 || arrow.x < -60 || arrow.x > bw + 60 || arrow.y > bh + 60) {
-        arrow = null;
-      }
-    }
-
-    if (document.getElementById('stage-bow').classList.contains('active')) {
-      requestAnimationFrame(loopBow);
-    } else {
-      bowLoopRunning = false;
-    }
-  }
-
-  bowCanvas.addEventListener('pointerdown', e => {
-    if (arrow || !heartAlive) return;
-    if (Math.hypot(e.clientX - bowPos.x, e.clientY - bowPos.y) < 130) {
-      isDragging = true;
-      dragPos = { x: e.clientX, y: e.clientY };
-    }
-  });
-  bowCanvas.addEventListener('pointermove', e => {
-    if (!isDragging) return;
-    const dx = e.clientX - bowPos.x;
-    const dy = e.clientY - (bowPos.y - 22);
-    const dist = Math.min(Math.hypot(dx, dy), 92);
-    const ang = Math.atan2(dy, dx);
-    dragPos = { x: bowPos.x + Math.cos(ang) * dist, y: (bowPos.y - 22) + Math.sin(ang) * dist };
-  });
-  bowCanvas.addEventListener('pointerup', () => {
-    if (!isDragging || !dragPos) return;
-    isDragging = false;
-    const dx = bowPos.x - dragPos.x;
-    const dy = (bowPos.y - 22) - dragPos.y;
-    if (Math.hypot(dx, dy) > 16) {
-      arrow = { x: dragPos.x, y: dragPos.y, vx: dx * 0.25, vy: dy * 0.25 };
-    }
-    dragPos = null;
-  });
-
-  /* =====================================================================
-     STAGE 2: 3D PUFFY BLOOMING HEART BOUQUET TREE
-     ===================================================================== */
-  let treeReadyToContinue = false;
-  function advanceFromTree() {
-    if (treeReadyToContinue) goToStage('stage-cake');
-  }
-
-  function draw3DHeart(ctx, x, y, s, rot, cLight, cMid, cDark) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-
-    ctx.shadowColor = 'rgba(135, 38, 58, 0.24)';
-    ctx.shadowBlur = 7;
-    ctx.shadowOffsetX = 2;
-    ctx.shadowOffsetY = 3;
-
-    const grad = ctx.createRadialGradient(-s * 0.3, -s * 0.45, s * 0.08, 0, -s * 0.1, s * 1.25);
-    grad.addColorStop(0, cLight);
-    grad.addColorStop(0.55, cMid);
-    grad.addColorStop(1, cDark);
-    ctx.fillStyle = grad;
-
-    ctx.beginPath();
-    ctx.moveTo(0, s * 0.38);
-    ctx.bezierCurveTo(-s * 1.12, -s * 0.42, -s * 0.56, -s * 1.22, 0, -s * 0.46);
-    ctx.bezierCurveTo(s * 0.56, -s * 1.22, s * 1.12, -s * 0.42, 0, s * 0.38);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function startGrowingTree() {
-    const canvas = document.getElementById('tree-canvas');
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-
-    const segments = [];
-    function planBranch(x, y, len, angle, width, depth) {
-      if (depth === 0) return;
-      const x2 = x + len * Math.cos(angle);
-      const y2 = y + len * Math.sin(angle);
-      segments.push({ x1: x, y1: y, x2, y2, width, depth, progress: 0 });
-      planBranch(x2, y2, len * 0.78, angle - 0.34, width * 0.68, depth - 1);
-      planBranch(x2, y2, len * 0.78, angle + 0.34, width * 0.68, depth - 1);
-    }
-    planBranch(W * 0.52, H, 108, -Math.PI / 2 - 0.04, 18, 5);
-    segments.sort((a, b) => b.depth - a.depth);
-
-    const palettes = [
-      ['#ffd6cc', '#ff6b7a', '#c92a42'],
-      ['#ffe5d4', '#ff8c7a', '#d94e4e'],
-      ['#fff0db', '#ffb085', '#e06d53'],
-      ['#ffe0e9', '#ff7597', '#c93b63'],
-      ['#ffd1c1', '#f76c6c', '#b8293d']
-    ];
-
-    const leaves = [];
-    for (let i = 0; i < 380; i++) {
-      const t = Math.random() * Math.PI * 2;
-      const r = Math.pow(Math.random(), 0.42);
-      const hx = 16 * Math.pow(Math.sin(t), 3) * r * 9.6 + W * 0.52;
-      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * 9.8 + 185;
-      const pal = palettes[Math.floor(Math.random() * palettes.length)];
-      leaves.push({
-        x: hx,
-        y: hy,
-        targetSize: 12 + Math.random() * 9,
-        rot: (Math.random() - 0.5) * 0.7,
-        scale: 0,
-        delay: i * 0.16,
-        pal
-      });
-    }
-
-    const petals = Array.from({ length: 12 }, () => ({
-      x: Math.random() * W * 0.85,
-      y: Math.random() * H,
-      vy: 0.4 + Math.random() * 0.5,
-      vx: -0.25 - Math.random() * 0.3,
-      size: 6 + Math.random() * 4,
-      rot: Math.random() * Math.PI
-    }));
-
-    let currentDepth = 5;
-    let frame = 0;
-    let textShown = false;
-
-    function animateTree() {
-      ctx.clearRect(0, 0, W, H);
-      let growing = false;
-
-      petals.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += 0.015;
-        if (p.y > H + 20) { p.y = -15; p.x = Math.random() * W; }
-        if (p.x < -20) p.x = W * 0.8;
-        ctx.save();
-        ctx.globalAlpha = 0.42;
-        draw3DHeart(ctx, p.x, p.y, p.size, p.rot, '#ffe5d4', '#ff9a8b', '#e06d53');
-        ctx.restore();
-      });
-
-      ctx.strokeStyle = '#4a251d';
-      ctx.lineCap = 'round';
-      segments.forEach(seg => {
-        if (seg.depth > currentDepth) {
-          ctx.lineWidth = seg.width;
-          ctx.beginPath();
-          ctx.moveTo(seg.x1, seg.y1);
-          ctx.lineTo(seg.x2, seg.y2);
-          ctx.stroke();
-        } else if (seg.depth === currentDepth) {
-          seg.progress = Math.min(1, seg.progress + 0.09);
-          if (seg.progress < 1) growing = true;
-          ctx.lineWidth = seg.width;
-          ctx.beginPath();
-          ctx.moveTo(seg.x1, seg.y1);
-          ctx.lineTo(seg.x1 + (seg.x2 - seg.x1) * seg.progress, seg.y1 + (seg.y2 - seg.y1) * seg.progress);
-          ctx.stroke();
-        }
-      });
-
-      if (!growing && currentDepth > 0) currentDepth--;
-
-      if (currentDepth <= 2) {
-        if (!textShown) {
-          textShown = true;
-          document.getElementById('tree-copy').classList.add('visible');
-          setTimeout(() => {
-            treeReadyToContinue = true;
-            document.getElementById('tree-tap-hint').style.opacity = '1';
-          }, 1600);
-        }
-        frame++;
-        leaves.forEach(leaf => {
-          if (frame > leaf.delay) {
-            if (leaf.scale < 1) leaf.scale = Math.min(1, leaf.scale + 0.1);
-            const bounce = leaf.scale < 1 ? Math.sin(leaf.scale * Math.PI) * 0.2 : 0;
-            const sz = leaf.targetSize * (leaf.scale + bounce);
-            draw3DHeart(ctx, leaf.x, leaf.y, sz, leaf.rot, leaf.pal[0], leaf.pal[1], leaf.pal[2]);
-          }
-        });
-      }
-
-      if (document.getElementById('stage-tree').classList.contains('active')) {
-        requestAnimationFrame(animateTree);
-      }
-    }
-    animateTree();
-  }
-
-  /* =====================================================================
-     STAGE 3: STEP-BY-STEP CAKE ASSEMBLY & 3D GLOWING CANDLE FLAME
-     ===================================================================== */
-  let cakeReadyToBlow = false;
-  let flameBlown = false;
-
-  function startCakeAssembly() {
-    setTimeout(() => document.getElementById('cake-plate').classList.add('show'), 250);
-    setTimeout(() => document.getElementById('cake-base').classList.add('drop'), 750);
-    setTimeout(() => document.getElementById('cake-top').classList.add('drop'), 1350);
-    setTimeout(() => {
-      document.getElementById('cream-base').classList.add('spread');
-      document.getElementById('cream-top').classList.add('spread');
-    }, 1950);
-    setTimeout(() => document.getElementById('cake-candle').classList.add('drop'), 2500);
-    setTimeout(() => {
-      document.getElementById('flame-wrapper').classList.add('lit');
-      document.getElementById('cake-title').textContent = CONFIG.cakeWishTitle;
-      document.getElementById('cake-hint').textContent = "Tap the flame to blow out the candle";
-      cakeReadyToBlow = true;
-    }, 3050);
-  }
-
-  function blowOutFlame() {
-    if (!cakeReadyToBlow || flameBlown) return;
-    flameBlown = true;
-    document.getElementById('flame-wrapper').classList.add('blown');
-    document.getElementById('cake-title').textContent = "Wish Made! May it come true ✨";
-    document.getElementById('cake-hint').textContent = "Cheers to our 1st year together";
-    document.getElementById('cake-continue').style.display = 'inline-block';
-    celebrateBurst();
-  }
-
-  /* =====================================================================
-     STAGE 4: 4 REALISTIC 3D GLOSSY BALLOONS (NO NUMBERS)
-     ===================================================================== */
-  const balloonPalettes = [
-    { light: '#ff9ebb', main: '#ff2a6d', dark: '#a30b3d' },
-    { light: '#ffd494', main: '#ff9100', dark: '#b35900' },
-    { light: '#96f2e9', main: '#00bfa5', dark: '#00695c' },
-    { light: '#d7b8ff', main: '#8e24aa', dark: '#4a0072' }
-  ];
-
-  const balloonRow = document.getElementById('balloon-row');
-  const reasonsStack = document.getElementById('reasons-stack');
-  let poppedTotal = 0;
-
-  CONFIG.reasons.slice(0, 4).forEach((text, i) => {
-    const pal = balloonPalettes[i % balloonPalettes.length];
-    const item = document.createElement('div');
-    item.className = 'balloon-item';
-    item.style.setProperty('--b-light', pal.light);
-    item.style.setProperty('--b-main', pal.main);
-    item.style.setProperty('--b-dark', pal.dark);
-
-    item.innerHTML = `
-      <div class="balloon-body"></div>
-      <div class="balloon-knot"></div>
-      <svg class="balloon-string" viewBox="0 0 14 32" fill="none">
-        <path d="M7 0 C11 8, 3 16, 7 24 C9 28, 6 30, 7 32" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
-    `;
-
-    item.onclick = () => {
-      if (item.classList.contains('popped')) return;
-      item.classList.add('popped');
-      confetti({
-        particleCount: 32,
-        spread: 55,
-        colors: [pal.light, pal.main, '#ffffff'],
-        origin: { y: 0.42 }
-      });
-
-      const card = document.createElement('div');
-      card.className = 'reason-card';
-      card.innerHTML = `<small>MEMORY #${poppedTotal + 1}</small><p>${text}</p>`;
-      reasonsStack.appendChild(card);
-
-      poppedTotal++;
-      if (poppedTotal === 4) {
-        document.getElementById('balloons-continue').style.display = 'inline-block';
-      }
-    };
-    balloonRow.appendChild(item);
-  });
-
-  /* =====================================================================
-     STAGE 5: MEMORY LANE CAROUSEL (4 PHOTOS + LIVE SLIDE INDICATORS)
-     ===================================================================== */
-  const track = document.getElementById('polaroid-track');
-  const dotsContainer = document.getElementById('slide-dots');
-  const counterEl = document.getElementById('slide-counter');
-  const totalPhotos = CONFIG.memories.length;
-
-  CONFIG.memories.forEach((m, idx) => {
-    const card = document.createElement('div');
-    card.className = 'polaroid-card';
-    card.innerHTML = `<img src="${m.img}" alt="Memory ${idx + 1}"><p>${m.caption}</p>`;
-    track.appendChild(card);
-
-    const dot = document.createElement('span');
-    dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
-    dot.onclick = () => {
-      const targetCard = track.children[idx];
-      track.scrollTo({
-        left: targetCard.offsetLeft - (track.clientWidth - targetCard.clientWidth) / 2,
-        behavior: 'smooth'
-      });
-    };
-    dotsContainer.appendChild(dot);
-  });
-
-  track.addEventListener('scroll', () => {
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
-    let minDist = Infinity;
-    Array.from(track.children).forEach((card, idx) => {
-      const cardCenter = card.offsetLeft + card.clientWidth / 2;
-      const dist = Math.abs(center - cardCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closestIdx = idx;
-      }
-    });
-
-    Array.from(dotsContainer.children).forEach((d, idx) => {
-      d.classList.toggle('active', idx === closestIdx);
-    });
-
-    const isLast = closestIdx === totalPhotos - 1;
-    counterEl.innerHTML = isLast
-      ? `${closestIdx + 1} / ${totalPhotos} &bull; Tap Keep going below ♥`
-      : `${closestIdx + 1} / ${totalPhotos} &bull; Swipe for more &rarr;`;
-  });
-
-  /* =====================================================================
-     STAGE 6: SEALED ENVELOPE & TYPEWRITER LETTER
-     ===================================================================== */
-  let letterTyped = false;
-  function openLetter() {
-    document.getElementById('envelope-box').classList.add('opened');
-    setTimeout(() => {
-      document.getElementById('letter-overlay').classList.add('visible');
-      if (!letterTyped) {
-        letterTyped = true;
-        typeWriter(CONFIG.letterBody, document.getElementById('letter-text'), 18);
-      }
-    }, 550);
-  }
-
-  function typeWriter(text, el, speed) {
-    let idx = 0;
-    el.textContent = '';
-    const timer = setInterval(() => {
-      el.textContent += text.charAt(idx);
-      idx++;
-      if (idx >= text.length) clearInterval(timer);
-    }, speed);
-  }
-
-  function closeLetterAndNext() {
-    document.getElementById('letter-overlay').classList.remove('visible');
-    goToStage('stage-video');
-  }
-
-  /* =====================================================================
-     STAGE 7: DECORATED VIDEO CLIP FRAME
-     ===================================================================== */
-  function startVideoStage() {
-    const container = document.getElementById('video-card');
-    if (CONFIG.videoFile && CONFIG.videoFile.trim() !== "") {
-      container.innerHTML = `<div class="bunting"></div><video src="${CONFIG.videoFile}" autoplay playsinline muted onended="goToStage('stage-finale')"></video>`;
-    } else {
-      container.innerHTML = `<div class="bunting"></div><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oriO0OEd9QIDdllqo/giphy.gif" alt="Cute Celebration">`;
-      setTimeout(() => {
-        if (document.getElementById('stage-video').classList.contains('active')) {
-          goToStage('stage-finale');
-        }
-      }, 4500);
-    }
-  }
-</script>
-</body>
-</html>
+    const lTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 64, y: bowPos.y +
