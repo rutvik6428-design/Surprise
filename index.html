@@ -786,509 +786,730 @@
     width: 100%;
     max-width: 410px;
     border-radius: 16px;
-    padding: 26px 22px;
+    padding: 28px 24px;
     text-align: left;
-    box-shadow: 0 22px 55px rgba(0,0,0,0.55);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    border: 1px solid #f0dfc8;
     max-height: 82vh;
     overflow-y: auto;
   }
   .letter-sheet h3 {
     font-family: 'Playfair Display', serif;
-    color: var(--rose-deep);
-    font-size: 1.35rem;
+    font-size: 1.55rem;
+    color: #d91e4e;
     margin-bottom: 12px;
   }
   .letter-sheet p {
-    font-size: 0.92rem;
-    line-height: 1.7;
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: #3d2b35;
     white-space: pre-line;
-    color: #3d2c35;
   }
-
-  /* =========================================================
-     STAGE 7: DECORATED VIDEO CLIP FRAME
-     ========================================================= */
-  .video-card {
-    position: relative;
-    width: 245px;
-    height: 390px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #1a1128;
-    border: 3px solid rgba(255,255,255,0.18);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.6);
-  }
-  .bunting {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 22px;
-    background: repeating-linear-gradient(
-      90deg,
-      #ff4d79 0 14px,
-      #ffd166 14px 28px,
-      #06d6a0 28px 42px,
-      #4cc9f0 42px 56px
-    );
-    clip-path: polygon(0 0, 100% 0, 95% 100%, 88% 35%, 80% 100%, 72% 35%, 64% 100%, 56% 35%, 48% 100%, 40% 35%, 32% 100%, 24% 35%, 16% 100%, 8% 35%, 0 100%);
-    z-index: 3;
-  }
-  .video-card video, .video-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .skip-link {
-    margin-top: 14px;
-    background: none;
-    border: none;
-    color: rgba(255,255,255,0.65);
-    font-size: 0.85rem;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-
-  /* =========================================================
-     STAGE 8: FINALE
-     ========================================================= */
-  .finale-sticker {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 22px;
-    margin: 18px 0;
-    box-shadow: 0 12px 35px rgba(255, 77, 121, 0.35);
-  }
-  #stage-finale h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.15;
-    text-shadow: 0 4px 20px rgba(255, 77, 121, 0.45);
+  .letter-sign {
+    margin-top: 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem;
+    color: #d91e4e;
+    text-align: right;
   }
 </style>
 </head>
 <body>
 
-  <!-- BACKGROUND MP3 MUSIC & MUTE BUTTON -->
-  <audio id="bg-music" loop preload="auto"></audio>
-  <button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle music">🔊</button>
+<button id="music-toggle" title="Toggle Music">🎵</button>
 
-  <!-- STAGE 0: COUNTDOWN LOCK SCREEN -->
-  <section id="stage-countdown" class="stage cosmic active">
-    <div class="starfield"></div>
-    <span class="cd-badge">Something Special Is Coming</span>
-    <h1 class="cd-title">A Little Surprise<br>Unlocks Soon</h1>
-    <p class="cd-sub">Patience, my love... our 1st anniversary celebration opens when the clock hits zero.</p>
-    <div class="cd-grid">
-      <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Mins</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Secs</span></div>
+<!-- =========================================================
+     STAGE 0: COUNTDOWN SCREEN (UNLOCKS 25 JAN 2027 00:00)
+     ========================================================= -->
+<section id="stage-countdown" class="stage cosmic active">
+  <div class="starfield"></div>
+  <span class="cd-badge">Counting Down to Forever</span>
+  <h1 class="cd-title">Our 1st Anniversary</h1>
+  <p class="cd-sub">A special surprise unlocks the moment the clock strikes midnight.</p>
+
+  <div class="cd-grid">
+    <div class="cd-box">
+      <span class="cd-num" id="cd-days">00</span>
+      <span class="cd-label">Days</span>
     </div>
-    <p class="cd-date-note">Unlocks on 25 January 2026 at 12:00 AM ♥</p>
-  </section>
-
-  <!-- STAGE 1: BOW & ARROW -->
-  <section id="stage-bow" class="stage">
-    <div class="bow-top-text">
-      <p>a little something, for you</p>
+    <div class="cd-box">
+      <span class="cd-num" id="cd-hours">00</span>
+      <span class="cd-label">Hours</span>
     </div>
-    <canvas id="bow-canvas"></canvas>
-    <div class="bow-bottom-hint">PULL &amp; RELEASE</div>
-  </section>
-
-  <!-- TRANSITION BANNER: HAPPY MARRIAGE ANNIVERSARY -->
-  <section id="stage-banner" class="stage">
-    <div class="banner-content">
-      <span>1 Year of Forever</span>
-      <h1>Happy Marriage<br>Anniversary</h1>
+    <div class="cd-box">
+      <span class="cd-num" id="cd-mins">00</span>
+      <span class="cd-label">Minutes</span>
     </div>
-  </section>
-
-  <!-- STAGE 2: 3D BLOOMING HEART BOUQUET TREE -->
-  <section id="stage-tree" class="stage" onclick="advanceFromTree()">
-    <div class="tree-layout">
-      <div class="tree-copy" id="tree-copy">
-        <p class="eyebrow">365 days of us</p>
-        <h1 id="tree-headline">Happy 1st Anniversary!</h1>
-        <p class="sub" id="tree-subline">Every day with you is my favorite day ✨</p>
-      </div>
-      <canvas id="tree-canvas" width="420" height="480"></canvas>
+    <div class="cd-box">
+      <span class="cd-num" id="cd-secs">00</span>
+      <span class="cd-label">Seconds</span>
     </div>
-    <p id="tree-tap-hint" style="position:absolute; bottom:20px; left:24px; font-size:0.78rem; color:#8a6b73; opacity:0; transition:opacity 0.8s;">
-      tap anywhere to continue
-    </p>
-  </section>
+  </div>
 
-  <!-- STAGE 3: STEP-BY-STEP FALLING CAKE & 3D CANDLE -->
-  <section id="stage-cake" class="stage cosmic">
-    <div class="starfield"></div>
-    <p style="font-size:0.95rem; color:#ff8fab; z-index:2;">First things first 🎂</p>
-    <h2 id="cake-title" style="font-family:'Playfair Display',serif; font-size:1.75rem; margin-top:4px; z-index:2;">Baking our 1st year cake...</h2>
-    <p id="cake-hint" style="font-size:0.88rem; color:#cbbad6; margin-top:4px; z-index:2;">Watch it come together</p>
+  <p class="cd-date-note">Unlocks on 25 January 2027 • 12:00 AM</p>
+</section>
 
-    <div class="cake-stage-box" onclick="blowOutFlame()">
-      <div class="cake-candle" id="cake-candle">
-        <div class="wick"></div>
-        <div class="flame-wrapper" id="flame-wrapper">
-          <div class="flame-halo"></div>
-          <div class="flame-outer"></div>
-          <div class="flame-core"></div>
-        </div>
-      </div>
+<!-- =========================================================
+     STAGE 1: BOW & ARROW
+     ========================================================= -->
+<section id="stage-bow" class="stage">
+  <div class="bow-top-text">
+    <p>Draw back and shoot the heart to begin ✨</p>
+  </div>
+  <canvas id="bow-canvas"></canvas>
+  <div class="bow-bottom-hint">DRAG TO AIM &amp; RELEASE</div>
+</section>
 
-      <div class="cake-top-tier" id="cake-top">
-        <svg class="cream-frosting" id="cream-top" viewBox="0 0 142 26" preserveAspectRatio="none">
-          <path d="M0,0 L142,0 L142,12 Q132,24 122,12 Q112,26 100,13 Q88,24 76,12 Q64,25 52,12 Q40,24 28,13 Q16,25 6,12 L0,14 Z" fill="#fff7fa"/>
-        </svg>
-      </div>
+<!-- =========================================================
+     TRANSITION BANNER
+     ========================================================= -->
+<section id="stage-banner" class="stage">
+  <div class="banner-content">
+    <span>365 Days of Us</span>
+    <h1>Happy 1st Marriage<br>Anniversary!</h1>
+  </div>
+</section>
 
-      <div class="cake-base" id="cake-base">
-        <svg class="cream-frosting" id="cream-base" viewBox="0 0 205 28" preserveAspectRatio="none">
-          <path d="M0,0 L205,0 L205,13 Q192,26 178,13 Q164,28 150,14 Q136,26 122,13 Q108,27 94,13 Q80,26 66,14 Q52,27 38,13 Q24,26 10,13 L0,15 Z" fill="#fff7fa"/>
-        </svg>
-      </div>
-
-      <div class="cake-plate" id="cake-plate"></div>
+<!-- =========================================================
+     STAGE 2: 3D BLOOMING HEART TREE
+     ========================================================= -->
+<section id="stage-tree" class="stage">
+  <div class="tree-layout">
+    <div class="tree-copy" id="tree-copy">
+      <p class="eyebrow">One whole year with you,</p>
+      <h1>Every moment has<br>blossomed into love.</h1>
+      <p class="sub">Here’s to our first chapter — and a lifetime more.</p>
+      <button class="btn" id="btn-to-cake">Celebrate With Cake 🎂</button>
     </div>
+    <canvas id="tree-canvas"></canvas>
+  </div>
+</section>
 
-    <button class="btn" id="cake-continue" style="display:none;" onclick="goToStage('stage-balloons')">Continue &rarr;</button>
-  </section>
+<!-- =========================================================
+     STAGE 3: FALLING CAKE & 3D CANDLE
+     ========================================================= -->
+<section id="stage-cake" class="stage cosmic">
+  <div class="starfield"></div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.85rem;z-index:2;" id="cake-title">Make a Wish, My Love ✨</h2>
+  <p style="font-size:0.9rem;color:#cbbad6;margin-top:6px;z-index:2;" id="cake-sub">Watch our anniversary cake come together...</p>
 
-  <!-- STAGE 4: POP THE 4 REALISTIC BALLOONS -->
-  <section id="stage-balloons" class="stage cosmic">
-    <div class="starfield"></div>
-    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">Pop the Balloons 🎈</h2>
-    <p style="font-size:0.85rem; color:#cbbad6; margin-top:4px; z-index:2;">Tap each balloon for a 1st-year memory</p>
-    <div class="balloon-row" id="balloon-row"></div>
-    <div class="reasons-stack" id="reasons-stack"></div>
-    <button class="btn" id="balloons-continue" style="display:none;" onclick="goToStage('stage-memories')">Keep going &rarr;</button>
-  </section>
-
-  <!-- STAGE 5: MEMORY LANE (4 PHOTOS + SLIDE INDICATORS) -->
-  <section id="stage-memories" class="stage cosmic">
-    <div class="starfield"></div>
-    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">A walk down memory lane</h2>
-    <p style="font-size:0.82rem; color:#cbbad6; margin-top:4px; z-index:2;">Swipe left or right to see all photos</p>
-    <div class="polaroid-track" id="polaroid-track"></div>
-    <div class="slide-indicator-wrap">
-      <div class="slide-dots" id="slide-dots"></div>
-      <span class="slide-counter" id="slide-counter">1 / 4 &bull; Swipe for more &rarr;</span>
-    </div>
-    <button class="btn" onclick="goToStage('stage-envelope')">Keep going &rarr;</button>
-  </section>
-
-  <!-- STAGE 6: SEALED ENVELOPE -->
-  <section id="stage-envelope" class="stage cosmic">
-    <div class="starfield"></div>
-    <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">One last thing...</h2>
-    <p style="font-size:0.85rem; color:#cbbad6; margin-top:4px; z-index:2;">Tap the wax seal to open your letter</p>
-    <div class="envelope-box" id="envelope-box" onclick="openLetter()">
-      <div class="env-flap"></div>
-      <div class="env-seal">&#10084;</div>
-    </div>
-
-    <div class="letter-overlay" id="letter-overlay">
-      <div class="letter-sheet">
-        <h3 id="letter-title">Dear My Love,</h3>
-        <p id="letter-text"></p>
-        <button class="btn" style="width:100%;" onclick="closeLetterAndNext()">Continue &rarr;</button>
+  <div class="cake-stage-box" id="cake-box">
+    <div class="cake-candle" id="cake-candle">
+      <div class="wick"></div>
+      <div class="flame-wrapper" id="flame-wrapper">
+        <div class="flame-halo"></div>
+        <div class="flame-outer"></div>
+        <div class="flame-core"></div>
       </div>
     </div>
-  </section>
 
-  <!-- STAGE 7: DECORATED VIDEO CLIP FRAME -->
-  <section id="stage-video" class="stage cosmic">
-    <div class="starfield"></div>
-    <div class="video-card" id="video-card">
-      <div class="bunting"></div>
+    <div class="cake-top-tier" id="cake-top">
+      <svg class="cream-frosting" id="frosting-top" viewBox="0 0 142 24" preserveAspectRatio="none">
+        <path d="M0,0 L142,0 L142,10 Q130,22 118,11 Q106,24 94,10 Q82,22 71,12 Q60,24 48,10 Q36,22 24,11 Q12,23 0,10 Z" fill="#fff8f2"/>
+      </svg>
     </div>
-    <button class="skip-link" onclick="goToStage('stage-finale')">Skip &rsaquo;</button>
-  </section>
 
-  <!-- STAGE 8: FINALE -->
-  <section id="stage-finale" class="stage cosmic">
-    <div class="starfield"></div>
-    <h1 id="finale-title">HAPPY 1ST<br>ANNIVERSARY!</h1>
-    <img class="finale-sticker" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenV3Z3p5eG5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZ3Z4cW5xZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Love">
-    <p id="finale-footer" style="font-size:0.9rem; color:#e2d4eb; z-index:2;">Made with love, just for you &hearts;</p>
-    <button class="btn" onclick="celebrateBurst()">Celebrate Again 🎉</button>
-  </section>
+    <div class="cake-base" id="cake-base">
+      <svg class="cream-frosting" id="frosting-base" viewBox="0 0 205 24" preserveAspectRatio="none">
+        <path d="M0,0 L205,0 L205,11 Q188,24 171,10 Q154,23 137,11 Q120,24 102,10 Q85,23 68,11 Q51,24 34,10 Q17,23 0,11 Z" fill="#fff8f2"/>
+      </svg>
+    </div>
+
+    <div class="cake-plate" id="cake-plate"></div>
+  </div>
+
+  <button class="btn" id="btn-to-balloons" style="display:none;">Pop Our 4 Wishes 🎈</button>
+</section>
+
+<!-- =========================================================
+     STAGE 4: 4 BALLOONS
+     ========================================================= -->
+<section id="stage-balloons" class="stage cosmic">
+  <div class="starfield"></div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.75rem;z-index:2;">4 Balloons for 4 Quarters of Year One</h2>
+  <p style="font-size:0.88rem;color:#cbbad6;margin-top:4px;z-index:2;">Tap each balloon to reveal a reason I adore you</p>
+
+  <div class="balloon-row" id="balloon-row">
+    <div class="balloon-item" data-idx="0" style="--b-light:#ff9ebb;--b-main:#ff3b6b;--b-dark:#9e0e34;">
+      <div class="balloon-body"></div>
+      <div class="balloon-knot"></div>
+      <svg class="balloon-string" viewBox="0 0 14 32">
+        <path d="M7,0 Q12,10 7,16 Q2,22 7,32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div class="balloon-item" data-idx="1" style="--b-light:#ffe082;--b-main:#f4a226;--b-dark:#9c5d05;">
+      <div class="balloon-body"></div>
+      <div class="balloon-knot"></div>
+      <svg class="balloon-string" viewBox="0 0 14 32">
+        <path d="M7,0 Q2,10 7,16 Q12,22 7,32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div class="balloon-item" data-idx="2" style="--b-light:#d8b4fe;--b-main:#9333ea;--b-dark:#4c1d95;">
+      <div class="balloon-body"></div>
+      <div class="balloon-knot"></div>
+      <svg class="balloon-string" viewBox="0 0 14 32">
+        <path d="M7,0 Q12,10 7,16 Q2,22 7,32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div class="balloon-item" data-idx="3" style="--b-light:#99f6e4;--b-main:#14b8a6;--b-dark:#115e59;">
+      <div class="balloon-body"></div>
+      <div class="balloon-knot"></div>
+      <svg class="balloon-string" viewBox="0 0 14 32">
+        <path d="M7,0 Q2,10 7,16 Q12,22 7,32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="reasons-stack" id="reasons-stack"></div>
+  <button class="btn" id="btn-to-memories" style="display:none;">Walk Down Memory Lane 📸</button>
+</section>
+
+<!-- =========================================================
+     STAGE 5: MEMORY LANE CAROUSEL
+     ========================================================= -->
+<section id="stage-memories" class="stage cosmic">
+  <div class="starfield"></div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.85rem;z-index:2;">Our Favorite Snapshots</h2>
+  <p style="font-size:0.88rem;color:#cbbad6;margin-top:4px;z-index:2;">Swipe through a year of smiles</p>
+
+  <div class="polaroid-track" id="polaroid-track">
+    <div class="polaroid-card">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding Day">
+      <p>The Day We Said "I Do" 💍</p>
+    </div>
+    <div class="polaroid-card">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="First Trip">
+      <p>Our First Adventure Together ✈️</p>
+    </div>
+    <div class="polaroid-card">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Evening Walks">
+      <p>Quiet Sunset Walks With You 🌅</p>
+    </div>
+    <div class="polaroid-card">
+      <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=600&q=80" alt="Forever">
+      <p>365 Days &amp; Counting ❤️</p>
+    </div>
+  </div>
+
+  <div class="slide-indicator-wrap">
+    <div class="slide-dots" id="slide-dots">
+      <span class="slide-dot active" data-slide="0"></span>
+      <span class="slide-dot" data-slide="1"></span>
+      <span class="slide-dot" data-slide="2"></span>
+      <span class="slide-dot" data-slide="3"></span>
+    </div>
+    <span class="slide-counter" id="slide-counter">1 / 4</span>
+  </div>
+
+  <button class="btn" id="btn-to-envelope">One Last Surprise 💌</button>
+</section>
+
+<!-- =========================================================
+     STAGE 6: SEALED ENVELOPE & LETTER
+     ========================================================= -->
+<section id="stage-envelope" class="stage cosmic">
+  <div class="starfield"></div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.85rem;z-index:2;">A Letter For You</h2>
+  <p style="font-size:0.9rem;color:#cbbad6;margin-top:6px;z-index:2;">Tap the wax seal to open</p>
+
+  <div class="envelope-box" id="envelope-box">
+    <div class="env-flap"></div>
+    <div class="env-seal">❤</div>
+  </div>
+</section>
+
+<div class="letter-overlay" id="letter-overlay">
+  <div class="letter-sheet">
+    <h3>My Dearest Partner,</h3>
+    <p id="typewriter-text"></p>
+    <div class="letter-sign" id="letter-sign" style="opacity:0;transition:opacity 0.8s;">Forever yours, Always ❤️</div>
+    <div style="text-align:center;">
+      <button class="btn" id="btn-replay" style="margin-top:18px;font-size:0.85rem;padding:10px 24px;">Replay Surprise ↻</button>
+    </div>
+  </div>
+</div>
 
 <script>
-  /* =====================================================================
-     CUSTOMIZE ALL YOUR NAMES, PHOTOS, SONG, VIDEO & MESSAGES HERE
-     ===================================================================== */
-  const CONFIG = {
-    // Exact unlock moment: 25 January 2027 at 00:00:00 AM IST
-    unlockTimestamp: new Date("2026-01-25T00:00:00+05:30").getTime(),
-    // Exact MP3 filename uploaded to your GitHub repo (e.g., "song.mp3" or "song.MP3")
-    songFile: "song.mp3",
-    treeHeadline: "Happy 1st Anniversary,\nMy Love!",
-    treeSubline: "365 days of laughter, love, and building our forever ✨",
-    cakeWishTitle: "Happy 1st Anniversary! Make a wish ✨",
-    reasons: [
-      "You remember the smallest details that make me smile.",
-      "Every ordinary day with you feels like my favorite adventure.",
-      "Your patience, kindness, and laugh make our home feel warm.",
-      "Marrying you was the easiest and best decision of my life."
-    ],
-    memories: [
-      {
-        img: "photo1.JPG",
-        caption: "Where our forever began ♥"
-      },
-      {
-        img: "photo2.JPG",
-        caption: "My favorite smile in the world"
-      },
-      {
-        img: "photo3.JPG",
-        caption: "Every moment with you is magic"
-      },
-      {
-        img: "photo4.JPG",
-        caption: "365 days down, a lifetime to go"
-      }
-    ],
-    letterGreeting: "Dearest Partner,",
-    letterBody: `One whole year ago, we started this beautiful chapter together—and every single day since has shown me how lucky I am to call you mine.\n\nThank you for your endless love, your late-night talks, and for turning simple moments into my favorite memories. Here is to our first anniversary and all the years waiting ahead of us.\n\nHappy 1st Marriage Anniversary!\n\nWith all my love,\nYours always`,
-    videoFile: "",
-    finaleHeadline: "HAPPY 1ST\nANNIVERSARY!",
-    finaleSubtext: "Made with love, just for you ♥"
-  };
-
-  /* Apply Text & Audio Config */
-  document.getElementById('tree-headline').innerHTML = CONFIG.treeHeadline.replace('\n', '<br>');
-  document.getElementById('tree-subline').textContent = CONFIG.treeSubline;
-  document.getElementById('letter-title').textContent = CONFIG.letterGreeting;
-  document.getElementById('finale-title').innerHTML = CONFIG.finaleHeadline.replace('\n', '<br>');
-  document.getElementById('finale-footer').textContent = CONFIG.finaleSubtext;
-
-  const bgMusic = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-toggle');
-  if (CONFIG.songFile && CONFIG.songFile.trim() !== "") {
-    bgMusic.src = CONFIG.songFile;
-  }
-
-  function startMusic() {
-    if (!CONFIG.songFile || CONFIG.songFile.trim() === "") return;
-    if (!bgMusic.paused) return;
-    bgMusic.volume = 0.75;
-    bgMusic.play().then(() => {
-      musicBtn.style.display = 'block';
-      musicBtn.textContent = '🔊';
-    }).catch(() => {});
-  }
-
-  function toggleMusic() {
-    if (bgMusic.paused) {
-      bgMusic.play();
-      musicBtn.textContent = '🔊';
-    } else {
-      bgMusic.pause();
-      musicBtn.textContent = '🔇';
-    }
-  }
-
-  function celebrateBurst() {
-    confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } });
-  }
-
-  function goToStage(id) {
-    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+  /* =========================================================
+     STAGE NAVIGATION & SOFT PIANO SYNTH
+     ========================================================= */
+  const stages = document.querySelectorAll('.stage');
+  function showStage(id) {
+    stages.forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+  }
 
-    if (id === 'stage-bow') {
-      resizeBow();
-      if (!bowLoopRunning) loopBow();
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  const musicBtn = document.getElementById('music-toggle');
+
+  function startSoftMusic() {
+    if (musicPlaying) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    musicPlaying = true;
+    musicBtn.style.display = 'block';
+    musicBtn.textContent = '🎵';
+
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+    let step = 0;
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.15);
+      step++;
+    }, 650);
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (musicPlaying) {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      musicBtn.textContent = '🔇';
+    } else {
+      startSoftMusic();
     }
-    if (id === 'stage-tree') startGrowingTree();
-    if (id === 'stage-cake') startCakeAssembly();
-    if (id === 'stage-video') startVideoStage();
-    if (id === 'stage-finale') celebrateBurst();
-  }
+  });
 
-  /* =====================================================================
-     STAGE 0: PERSISTENT COUNTDOWN CONTROLLER
-     ===================================================================== */
-  let surpriseUnlocked = false;
-  let countdownInterval = null;
-
-  function pad2(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function unlockSurprise(fromZeroTransition) {
-    if (surpriseUnlocked) return;
-    surpriseUnlocked = true;
-    if (countdownInterval) clearInterval(countdownInterval);
-    goToStage('stage-bow');
-    if (fromZeroTransition) celebrateBurst();
-  }
+  /* =========================================================
+     STAGE 0: COUNTDOWN TO 25 JAN 2027 00:00:00
+     ========================================================= */
+  const targetDate = new Date('2027-01-25T00:00:00').getTime();
+  let unlocked = false;
 
   function updateCountdown() {
     const now = Date.now();
-    const diff = CONFIG.unlockTimestamp - now;
+    const diff = targetDate - now;
 
     if (diff <= 0) {
-      unlockSurprise(countdownInterval !== null);
+      if (!unlocked) {
+        unlocked = true;
+        showStage('stage-bow');
+        resizeBowCanvas();
+      }
       return;
     }
 
-    const totalSecs = Math.floor(diff / 1000);
-    const days = Math.floor(totalSecs / 86400);
-    const hours = Math.floor((totalSecs % 86400) / 3600);
-    const mins = Math.floor((totalSecs % 3600) / 60);
-    const secs = totalSecs % 60;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
 
-    document.getElementById('cd-days').textContent = pad2(days);
-    document.getElementById('cd-hours').textContent = pad2(hours);
-    document.getElementById('cd-mins').textContent = pad2(mins);
-    document.getElementById('cd-secs').textContent = pad2(secs);
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
   }
-
   updateCountdown();
-  if (!surpriseUnlocked) {
-    countdownInterval = setInterval(updateCountdown, 1000);
-  }
+  setInterval(updateCountdown, 1000);
 
-  /* =====================================================================
-     STAGE 1: BOW & ARROW + SYMMETRICAL PARAMETRIC HEART + STARBURST
-     ===================================================================== */
+  /* =========================================================
+     STAGE 1: BOW & ARROW MINI-GAME
+     ========================================================= */
   const bowCanvas = document.getElementById('bow-canvas');
   const bCtx = bowCanvas.getContext('2d');
-  let bw, bh, bowPos, targetPos, isDragging = false, dragPos = null, arrow = null;
-  let heartAlive = true, starParticles = [], bowLoopRunning = false;
+  let bw, bh;
+  let dragging = false;
+  let pullX = 0, pullY = 0;
+  let arrowFlying = false;
+  let arrow = { x: 0, y: 0, vx: 0, vy: 0, angle: -Math.PI / 2 };
+  let heartHit = false;
 
-  function resizeBow() {
+  function resizeBowCanvas() {
     bw = bowCanvas.width = window.innerWidth;
     bh = bowCanvas.height = window.innerHeight;
-    bowPos = { x: bw * 0.5, y: bh * 0.75 };
-    targetPos = { x: bw * 0.5, y: bh * 0.30 };
   }
-  window.addEventListener('resize', resizeBow);
-  resizeBow();
+  window.addEventListener('resize', resizeBowCanvas);
+  resizeBowCanvas();
 
-  function traceHeartPath(ctx, scale) {
-    ctx.beginPath();
-    const steps = 80;
-    for (let i = 0; i <= steps; i++) {
-      const t = (i / steps) * Math.PI * 2;
-      const hx = 16 * Math.pow(Math.sin(t), 3) * scale;
-      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale;
-      if (i === 0) ctx.moveTo(hx, hy);
-      else ctx.lineTo(hx, hy);
-    }
-    ctx.closePath();
-  }
-
-  function drawGlossyHeart(ctx, x, y, radius, color1, color2) {
+  function drawHeartShape(ctx, x, y, size, color) {
     ctx.save();
-    ctx.translate(x, y);
-    const scale = radius / 16;
-
-    const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.35, radius * 0.08, 0, 0, radius * 1.25);
-    grad.addColorStop(0, color1);
-    grad.addColorStop(0.55, '#ff2a5f');
-    grad.addColorStop(1, color2);
-
-    ctx.fillStyle = grad;
-    ctx.shadowColor = 'rgba(255, 42, 95, 0.38)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 6;
-
-    traceHeartPath(ctx, scale);
-    ctx.fill();
-
-    ctx.shadowColor = 'transparent';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.beginPath();
-    ctx.ellipse(-radius * 0.42, -radius * 0.32, radius * 0.22, radius * 0.12, -0.55, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function drawTinyStar(ctx, x, y, r, alpha, color) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, alpha);
     ctx.translate(x, y);
     ctx.fillStyle = color;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 8;
     ctx.beginPath();
-    for (let i = 0; i < 5; i++) {
-      ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
-      ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.42), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.42));
-    }
-    ctx.closePath();
+    ctx.moveTo(0, size * 0.3);
+    ctx.bezierCurveTo(-size, -size * 0.45, -size * 0.5, -size * 1.1, 0, -size * 0.45);
+    ctx.bezierCurveTo(size * 0.5, -size * 1.1, size, -size * 0.45, 0, size * 0.3);
     ctx.fill();
     ctx.restore();
   }
 
-  function spawnHeartStars(cx, cy) {
-    const colors = ['#ff3b6b', '#ff8fab', '#ffd166', '#ffffff', '#ff758f'];
-    for (let i = 0; i < 48; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 1.5 + Math.random() * 5.5;
-      starParticles.push({
-        x: cx,
-        y: cy,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 1,
-        size: 4 + Math.random() * 6,
-        alpha: 1,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-  }
+  function animateBow() {
+    bCtx.clearRect(0, 0, bw, bh);
 
-  function drawBowArrow(x, y, angle) {
+    const targetX = bw / 2;
+    const targetY = bh * 0.27;
+    const pulse = 1 + Math.sin(Date.now() * 0.005) * 0.06;
+
+    // Target Heart
     bCtx.save();
-    bCtx.translate(x, y);
-    bCtx.rotate(angle);
-    bCtx.strokeStyle = '#6d3b2e';
+    bCtx.shadowColor = 'rgba(255, 59, 107, 0.45)';
+    bCtx.shadowBlur = 22;
+    drawHeartShape(bCtx, targetX, targetY, 34 * pulse, '#ff3b6b');
+    bCtx.restore();
+
+    const bowX = bw / 2;
+    const bowY = bh * 0.74;
+    const bowW = 130;
+
+    // Bow Wood Arc
+    bCtx.strokeStyle = '#9c5a3c';
+    bCtx.lineWidth = 6;
+    bCtx.lineCap = 'round';
+    bCtx.beginPath();
+    bCtx.arc(bowX, bowY + 35, bowW * 0.58, Math.PI * 1.15, Math.PI * 1.85);
+    bCtx.stroke();
+
+    const leftTipX = bowX - Math.cos(Math.PI * 0.15) * bowW * 0.58;
+    const leftTipY = (bowY + 35) - Math.sin(Math.PI * 0.15) * bowW * 0.58;
+    const rightTipX = bowX + Math.cos(Math.PI * 0.15) * bowW * 0.58;
+    const rightTipY = leftTipY;
+
+    const nockX = arrowFlying ? bowX : bowX + pullX;
+    const nockY = arrowFlying ? leftTipY : leftTipY + pullY;
+
+    // Bowstring
+    bCtx.strokeStyle = '#7a6368';
+    bCtx.lineWidth = 2;
+    bCtx.beginPath();
+    bCtx.moveTo(leftTipX, leftTipY);
+    bCtx.lineTo(nockX, nockY);
+    bCtx.lineTo(rightTipX, rightTipY);
+    bCtx.stroke();
+
+    // Arrow Position
+    if (!arrowFlying) {
+      arrow.x = nockX;
+      arrow.y = nockY;
+      arrow.angle = Math.atan2((leftTipY - 40) - nockY, bowX - nockX);
+      if (!dragging) arrow.angle = -Math.PI / 2;
+    } else {
+      arrow.x += arrow.vx;
+      arrow.y += arrow.vy;
+      arrow.vy += 0.18;
+      arrow.angle = Math.atan2(arrow.vy, arrow.vx);
+
+      const dist = Math.hypot(arrow.x - targetX, arrow.y - (targetY - 10));
+      if (dist < 42 && !heartHit) {
+        heartHit = true;
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 } });
+        setTimeout(() => {
+          showStage('stage-banner');
+          setTimeout(() => {
+            showStage('stage-tree');
+            startTreeBloom();
+          }, 2200);
+        }, 300);
+      }
+
+      if (arrow.y > bh + 80 || arrow.x < -80 || arrow.x > bw + 80) {
+        arrowFlying = false;
+        pullX = 0;
+        pullY = 0;
+      }
+    }
+
+    // Draw Arrow
+    bCtx.save();
+    bCtx.translate(arrow.x, arrow.y);
+    bCtx.rotate(arrow.angle);
+    bCtx.strokeStyle = '#5e3a28';
     bCtx.lineWidth = 3;
     bCtx.beginPath();
-    bCtx.moveTo(-26, 0);
-    bCtx.lineTo(36, 0);
+    bCtx.moveTo(0, 0);
+    bCtx.lineTo(75, 0);
     bCtx.stroke();
-    bCtx.fillStyle = '#ff4d79';
+
+    // Heart Arrowhead
+    bCtx.fillStyle = '#ff2a5f';
     bCtx.beginPath();
-    bCtx.moveTo(-26, 0); bCtx.lineTo(-34, -6); bCtx.lineTo(-20, 0);
-    bCtx.moveTo(-26, 0); bCtx.lineTo(-34, 6); bCtx.lineTo(-20, 0);
-    bCtx.fill();
-    bCtx.beginPath();
-    bCtx.moveTo(44, 0); bCtx.lineTo(31, -6); bCtx.lineTo(31, 6);
+    bCtx.moveTo(84, 0);
+    bCtx.lineTo(68, -7);
+    bCtx.lineTo(72, 0);
+    bCtx.lineTo(68, 7);
     bCtx.closePath();
     bCtx.fill();
     bCtx.restore();
+
+    requestAnimationFrame(animateBow);
+  }
+  animateBow();
+
+  function onBowDown(e) {
+    if (arrowFlying || heartHit) return;
+    startSoftMusic();
+    dragging = true;
+  }
+  function onBowMove(e) {
+    if (!dragging) return;
+    const pt = e.touches ? e.touches[0] : e;
+    const bowX = bw / 2;
+    const bowY = bh * 0.74;
+    pullX = Math.max(-70, Math.min(70, pt.clientX - bowX));
+    pullY = Math.max(0, Math.min(115, pt.clientY - bowY));
+  }
+  function onBowUp() {
+    if (!dragging) return;
+    dragging = false;
+    if (pullY > 22) {
+      arrowFlying = true;
+      const power = pullY * 0.24;
+      arrow.vx = -pullX * 0.21;
+      arrow.vy = -power;
+    } else {
+      pullX = 0;
+      pullY = 0;
+    }
   }
 
-  function loopBow() {
-    bowLoopRunning = true;
-    bCtx.clearRect(0, 0, bw, bh);
-    const floatY = targetPos.y + Math.sin(Date.now() / 360) * 9;
+  bowCanvas.addEventListener('mousedown', onBowDown);
+  window.addEventListener('mousemove', onBowMove);
+  window.addEventListener('mouseup', onBowUp);
+  bowCanvas.addEventListener('touchstart', onBowDown, { passive: true });
+  window.addEventListener('touchmove', onBowMove, { passive: true });
+  window.addEventListener('touchend', onBowUp);
 
-    if (heartAlive) {
-      drawGlossyHeart(bCtx, targetPos.x, floatY, 44, '#ff9ebb', '#b80d38');
-    } else {
-      starParticles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.06;
-        p.alpha -= 0.018;
-        drawTinyStar(bCtx, p.x, p.y, p.size, p.alpha, p.color);
+  /* =========================================================
+     STAGE 2: 3D BLOOMING HEART BOUQUET TREE
+     ========================================================= */
+  const treeCanvas = document.getElementById('tree-canvas');
+  const tCtx = treeCanvas.getContext('2d');
+  let treeBloomed = false;
+
+  function startTreeBloom() {
+    if (treeBloomed) return;
+    treeBloomed = true;
+
+    const w = treeCanvas.width = 420;
+    const h = treeCanvas.height = 480;
+    const palette = ['#ff2a5f', '#ff5d8f', '#ff8fab', '#d91e4e', '#ffb3c6', '#c9184a'];
+    const leaves = [];
+
+    for (let i = 0; i < 230; i++) {
+      const t = Math.random() * Math.PI * 2;
+      const r = Math.sqrt(Math.random());
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      leaves.push({
+        x: w / 2 + hx * 9.5 * r,
+        y: h * 0.42 + hy * 9.5 * r,
+        size: 6 + Math.random() * 8,
+        scale: 0,
+        delay: i * 8,
+        rot: (Math.random() - 0.5) * 0.8,
+        color: palette[Math.floor(Math.random() * palette.length)]
       });
     }
 
-    bCtx.strokeStyle = '#9c2c46';
-    bCtx.lineWidth = 5.5;
-    bCtx.lineCap = 'round';
-    bCtx.beginPath();
-    bCtx.arc(bowPos.x, bowPos.y + 34, 64, Math.PI * 1.15, Math.PI * 1.85);
-    bCtx.stroke();
+    const startTime = performance.now();
+    function renderTree(now) {
+      const elapsed = now - startTime;
+      tCtx.clearRect(0, 0, w, h);
 
-    const lTip = { x: bowPos.x + Math.cos(Math.PI * 1.15) * 64, y: bowPos.y +
+      const trunkProg = Math.min(1, elapsed / 900);
+      // Trunk
+      tCtx.strokeStyle = '#6d4332';
+      tCtx.lineCap = 'round';
+      tCtx.lineWidth = 14;
+      tCtx.beginPath();
+      tCtx.moveTo(w / 2, h);
+      tCtx.quadraticCurveTo(w / 2 - 8, h - 110 * trunkProg, w / 2, h - 210 * trunkProg);
+      tCtx.stroke();
+
+      if (trunkProg > 0.55) {
+        const bProg = (trunkProg - 0.55) / 0.45;
+        tCtx.lineWidth = 7;
+        tCtx.beginPath();
+        tCtx.moveTo(w / 2, h - 145);
+        tCtx.quadraticCurveTo(w / 2 - 45 * bProg, h - 180 * bProg, w / 2 - 75 * bProg, h - 225 * bProg);
+        tCtx.moveTo(w / 2, h - 155);
+        tCtx.quadraticCurveTo(w / 2 + 45 * bProg, h - 190 * bProg, w / 2 + 78 * bProg, h - 230 * bProg);
+        tCtx.stroke();
+      }
+
+      // Heart Leaves
+      if (elapsed > 650) {
+        const leafTime = elapsed - 650;
+        leaves.forEach(lf => {
+          if (leafTime > lf.delay) {
+            lf.scale = Math.min(1, (leafTime - lf.delay) / 350);
+            tCtx.save();
+            tCtx.translate(lf.x, lf.y);
+            tCtx.rotate(lf.rot);
+            drawHeartShape(tCtx, 0, 0, lf.size * lf.scale, lf.color);
+            tCtx.restore();
+          }
+        });
+      }
+
+      if (elapsed > 2200) {
+        document.getElementById('tree-copy').classList.add('visible');
+      }
+      if (elapsed < 3800) requestAnimationFrame(renderTree);
+    }
+    requestAnimationFrame(renderTree);
+  }
+
+  /* =========================================================
+     STAGE 3: STEP-BY-STEP FALLING CAKE & BLOW CANDLE
+     ========================================================= */
+  let cakeReadyToBlow = false;
+  let candleBlown = false;
+
+  document.getElementById('btn-to-cake').addEventListener('click', () => {
+    showStage('stage-cake');
+    setTimeout(() => document.getElementById('cake-plate').classList.add('show'), 250);
+    setTimeout(() => document.getElementById('cake-base').classList.add('drop'), 650);
+    setTimeout(() => document.getElementById('frosting-base').classList.add('spread'), 1200);
+    setTimeout(() => document.getElementById('cake-top').classList.add('drop'), 1650);
+    setTimeout(() => document.getElementById('frosting-top').classList.add('spread'), 2200);
+    setTimeout(() => document.getElementById('cake-candle').classList.add('drop'), 2650);
+    setTimeout(() => {
+      document.getElementById('flame-wrapper').classList.add('lit');
+      document.getElementById('cake-sub').textContent = 'Close your eyes, make a wish & tap the candle to blow it out!';
+      cakeReadyToBlow = true;
+    }, 3250);
+  });
+
+  document.getElementById('cake-box').addEventListener('click', () => {
+    if (!cakeReadyToBlow || candleBlown) return;
+    candleBlown = true;
+    document.getElementById('flame-wrapper').classList.add('blown');
+    document.getElementById('cake-title').textContent = 'May Every Wish Come True! 🎉';
+    document.getElementById('cake-sub').textContent = 'Our sweetest year is just the beginning.';
+    confetti({ particleCount: 110, spread: 80, origin: { y: 0.55 } });
+    document.getElementById('btn-to-balloons').style.display = 'inline-block';
+  });
+
+  /* =========================================================
+     STAGE 4: 4 BALLOONS
+     ========================================================= */
+  const reasons = [
+    { q: 'Q1 • OUR BEGINNING', text: 'The way your smile made every nervous moment melt away from day one.' },
+    { q: 'Q2 • EVERYDAY MAGIC', text: 'Turning ordinary mornings, coffee runs, and late-night talks into my favorite memories.' },
+    { q: 'Q3 • MY SAFE PLACE', text: 'Standing beside me through every high and low with patience, warmth, and endless kindness.' },
+    { q: 'Q4 • FOREVER AHEAD', text: 'Knowing that 365 days down, I would still choose you in every single lifetime.' }
+  ];
+  let poppedCount = 0;
+
+  document.getElementById('btn-to-balloons').addEventListener('click', () => {
+    showStage('stage-balloons');
+  });
+
+  document.querySelectorAll('.balloon-item').forEach(b => {
+    b.addEventListener('click', () => {
+      if (b.classList.contains('popped')) return;
+      b.classList.add('popped');
+      const idx = Number(b.dataset.idx);
+      const card = document.createElement('div');
+      card.className = 'reason-card';
+      card.innerHTML = `<small>${reasons[idx].q}</small><p>${reasons[idx].text}</p>`;
+      document.getElementById('reasons-stack').appendChild(card);
+
+      poppedCount++;
+      if (poppedCount === 4) {
+        confetti({ particleCount: 80, spread: 70, origin: { y: 0.45 } });
+        document.getElementById('btn-to-memories').style.display = 'inline-block';
+      }
+    });
+  });
+
+  /* =========================================================
+     STAGE 5: MEMORY LANE CAROUSEL + INDICATORS
+     ========================================================= */
+  const track = document.getElementById('polaroid-track');
+  const dots = document.querySelectorAll('.slide-dot');
+  const counterEl = document.getElementById('slide-counter');
+
+  document.getElementById('btn-to-memories').addEventListener('click', () => {
+    showStage('stage-memories');
+  });
+
+  track.addEventListener('scroll', () => {
+    const cards = track.querySelectorAll('.polaroid-card');
+    let closest = 0;
+    let minDiff = Infinity;
+    const center = track.scrollLeft + track.offsetWidth / 2;
+
+    cards.forEach((card, i) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const diff = Math.abs(center - cardCenter);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = i;
+      }
+    });
+
+    dots.forEach((d, i) => d.classList.toggle('active', i === closest));
+    counterEl.textContent = `${closest + 1} / ${cards.length}`;
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.dataset.slide);
+      const card = track.querySelectorAll('.polaroid-card')[idx];
+      if (card) {
+        track.scrollTo({
+          left: card.offsetLeft - (track.offsetWidth - card.offsetWidth) / 2,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  /* =========================================================
+     STAGE 6: SEALED ENVELOPE & TYPEWRITER LETTER
+     ========================================================= */
+  const letterMessage =
+    "Happy 1st Anniversary, my love.\n\n" +
+    "One year ago we started building a life side by side, and every single day since has taught me what true partnership feels like. Thank you for your laughter, your patience, and the quiet comfort of simply holding your hand.\n\n" +
+    "Here is to our first 365 days — and to every sunrise, adventure, and dream waiting for us ahead.";
+
+  let letterTyped = false;
+
+  document.getElementById('btn-to-envelope').addEventListener('click', () => {
+    showStage('stage-envelope');
+  });
+
+  document.getElementById('envelope-box').addEventListener('click', () => {
+    const env = document.getElementById('envelope-box');
+    env.classList.add('opened');
+
+    setTimeout(() => {
+      document.getElementById('letter-overlay').classList.add('visible');
+      confetti({ particleCount: 100, spread: 85, origin: { y: 0.4 } });
+
+      if (!letterTyped) {
+        letterTyped = true;
+        const target = document.getElementById('typewriter-text');
+        let i = 0;
+        const typer = setInterval(() => {
+          target.textContent += letterMessage.charAt(i);
+          i++;
+          if (i >= letterMessage.length) {
+            clearInterval(typer);
+            document.getElementById('letter-sign').style.opacity = '1';
+          }
+        }, 28);
+      }
+    }, 650);
+  });
+
+  document.getElementById('btn-replay').addEventListener('click', () => {
+    location.reload();
+  });
+</script>
+</body>
+</html>
