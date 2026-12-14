@@ -78,7 +78,7 @@
   }
 
   .btn {
-    margin-top: 22px;
+    margin-top: 20px;
     padding: 12px 30px;
     border: none;
     border-radius: 50px;
@@ -452,7 +452,6 @@
     50%      { transform: translateY(-12px) rotate(2.5deg); }
   }
 
-  /* Realistic 3D Teardrop Latex Balloon Shell */
   .balloon-body {
     position: relative;
     width: 100%;
@@ -471,7 +470,6 @@
       0 14px 26px rgba(0, 0, 0, 0.45);
   }
 
-  /* Curved Glossy Window Reflection */
   .balloon-body::before {
     content: '';
     position: absolute;
@@ -485,7 +483,6 @@
     filter: blur(0.4px);
   }
 
-  /* Rubber Tied Knot at Bottom of Balloon */
   .balloon-knot {
     position: absolute;
     bottom: -6px;
@@ -498,7 +495,6 @@
     border-radius: 0 0 3px 3px;
   }
 
-  /* Wavy Hanging String */
   .balloon-string {
     position: absolute;
     bottom: -36px;
@@ -509,10 +505,7 @@
     pointer-events: none;
   }
 
-  .balloon-item:hover {
-    transform: scale(1.07);
-  }
-
+  .balloon-item:hover { transform: scale(1.07); }
   .balloon-item.popped {
     transform: scale(1.55);
     opacity: 0;
@@ -558,17 +551,19 @@
   }
 
   /* =========================================================
-     STAGE 5: MEMORY LANE CAROUSEL
+     STAGE 5: MEMORY LANE CAROUSEL + SLIDE INDICATORS
      ========================================================= */
   .polaroid-track {
     display: flex;
     gap: 18px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     width: 100%;
     max-width: 440px;
-    padding: 18px 24px;
+    padding: 16px 65px 18px;
     scrollbar-width: none;
+    z-index: 2;
   }
   .polaroid-track::-webkit-scrollbar { display: none; }
   .polaroid-card {
@@ -594,6 +589,40 @@
     font-size: 1.35rem;
     color: #2b1d24;
     margin-top: 10px;
+  }
+
+  /* Slide Indicator Dots & Counter */
+  .slide-indicator-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    z-index: 2;
+  }
+  .slide-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .slide-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+  }
+  .slide-dot.active {
+    width: 24px;
+    border-radius: 10px;
+    background: #ff4d79;
+    box-shadow: 0 0 10px rgba(255, 77, 121, 0.7);
+  }
+  .slide-counter {
+    font-size: 0.78rem;
+    color: #cbbad6;
+    letter-spacing: 0.5px;
   }
 
   /* =========================================================
@@ -829,12 +858,16 @@
     <button class="btn" id="balloons-continue" style="display:none;" onclick="goToStage('stage-memories')">Keep going &rarr;</button>
   </section>
 
-  <!-- STAGE 5: MEMORY LANE -->
+  <!-- STAGE 5: MEMORY LANE (4 PHOTOS + SLIDE INDICATORS) -->
   <section id="stage-memories" class="stage cosmic">
     <div class="starfield"></div>
     <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; z-index:2;">A walk down memory lane</h2>
-    <p style="font-size:0.82rem; color:#cbbad6; margin-top:4px; z-index:2;">Swipe through our favorite moments &uarr;</p>
+    <p style="font-size:0.82rem; color:#cbbad6; margin-top:4px; z-index:2;">Swipe left or right to see all photos</p>
     <div class="polaroid-track" id="polaroid-track"></div>
+    <div class="slide-indicator-wrap">
+      <div class="slide-dots" id="slide-dots"></div>
+      <span class="slide-counter" id="slide-counter">1 / 4 &bull; Swipe for more &rarr;</span>
+    </div>
     <button class="btn" onclick="goToStage('stage-envelope')">Keep going &rarr;</button>
   </section>
 
@@ -891,7 +924,6 @@
     ],
     memories: [
       {
-        // Replace with your own photo filenames uploaded to GitHub (e.g., "photo1.jpg")
         img: "photo1.JPG",
         caption: "Where our forever began ♥"
       },
@@ -901,6 +933,10 @@
       },
       {
         img: "photo3.JPG",
+        caption: "Every moment with you is magic"
+      },
+      {
+        img: "photo4.JPG",
         caption: "365 days down, a lifetime to go"
       }
     ],
@@ -933,7 +969,7 @@
   }
 
   /* =====================================================================
-     STAGE 1: BOW & ARROW + HEART DISAPPEARS INTO TINY STARS + BANNER
+     STAGE 1: BOW & ARROW + SYMMETRICAL PARAMETRIC HEART + STARBURST
      ===================================================================== */
   const bowCanvas = document.getElementById('bow-canvas');
   const bCtx = bowCanvas.getContext('2d');
@@ -949,20 +985,45 @@
   window.addEventListener('resize', resizeBow);
   resizeBow();
 
-  function drawGlossyHeart(ctx, x, y, size, color1, color2) {
+  /* Perfect symmetrical mathematical heart shape */
+  function traceHeartPath(ctx, scale) {
+    ctx.beginPath();
+    const steps = 80;
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3) * scale;
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale;
+      if (i === 0) ctx.moveTo(hx, hy);
+      else ctx.lineTo(hx, hy);
+    }
+    ctx.closePath();
+  }
+
+  function drawGlossyHeart(ctx, x, y, radius, color1, color2) {
     ctx.save();
     ctx.translate(x, y);
-    const grad = ctx.createRadialGradient(-size * 0.25, -size * 0.35, size * 0.1, 0, 0, size * 1.2);
+    const scale = radius / 16;
+
+    const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.35, radius * 0.08, 0, 0, radius * 1.25);
     grad.addColorStop(0, color1);
+    grad.addColorStop(0.55, '#ff2a5f');
     grad.addColorStop(1, color2);
+
     ctx.fillStyle = grad;
-    ctx.shadowColor = 'rgba(255, 59, 107, 0.35)';
-    ctx.shadowBlur = 18;
-    ctx.beginPath();
-    ctx.moveTo(0, size * 0.35);
-    ctx.bezierCurveTo(-size * 1.1, -size * 0.45, -size * 0.55, -size * 1.25, 0, -size * 0.5);
-    ctx.bezierCurveTo(size * 0.55, -size * 1.25, size * 1.1, -size * 0.45, 0, size * 0.35);
+    ctx.shadowColor = 'rgba(255, 42, 95, 0.38)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 6;
+
+    traceHeartPath(ctx, scale);
     ctx.fill();
+
+    // Subtle glossy reflection on upper-left lobe
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(-radius * 0.42, -radius * 0.32, radius * 0.22, radius * 0.12, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.restore();
   }
 
@@ -1027,7 +1088,7 @@
     const floatY = targetPos.y + Math.sin(Date.now() / 360) * 9;
 
     if (heartAlive) {
-      drawGlossyHeart(bCtx, targetPos.x, floatY, 40, '#ff758f', '#d90429');
+      drawGlossyHeart(bCtx, targetPos.x, floatY, 44, '#ff9ebb', '#b80d38');
     } else {
       starParticles.forEach(p => {
         p.x += p.vx;
@@ -1305,10 +1366,10 @@
      STAGE 4: 4 REALISTIC 3D GLOSSY BALLOONS (NO NUMBERS)
      ===================================================================== */
   const balloonPalettes = [
-    { light: '#ff9ebb', main: '#ff2a6d', dark: '#a30b3d' }, // Ruby Rose
-    { light: '#ffd494', main: '#ff9100', dark: '#b35900' }, // Warm Amber Gold
-    { light: '#96f2e9', main: '#00bfa5', dark: '#00695c' }, // Tiffany Teal
-    { light: '#d7b8ff', main: '#8e24aa', dark: '#4a0072' }  // Royal Amethyst
+    { light: '#ff9ebb', main: '#ff2a6d', dark: '#a30b3d' },
+    { light: '#ffd494', main: '#ff9100', dark: '#b35900' },
+    { light: '#96f2e9', main: '#00bfa5', dark: '#00695c' },
+    { light: '#d7b8ff', main: '#8e24aa', dark: '#4a0072' }
   ];
 
   const balloonRow = document.getElementById('balloon-row');
@@ -1355,14 +1416,52 @@
   });
 
   /* =====================================================================
-     STAGE 5: MEMORY LANE CAROUSEL
+     STAGE 5: MEMORY LANE CAROUSEL (4 PHOTOS + LIVE SLIDE INDICATORS)
      ===================================================================== */
   const track = document.getElementById('polaroid-track');
-  CONFIG.memories.forEach(m => {
+  const dotsContainer = document.getElementById('slide-dots');
+  const counterEl = document.getElementById('slide-counter');
+  const totalPhotos = CONFIG.memories.length;
+
+  CONFIG.memories.forEach((m, idx) => {
     const card = document.createElement('div');
     card.className = 'polaroid-card';
-    card.innerHTML = `<img src="${m.img}" alt="Memory"><p>${m.caption}</p>`;
+    card.innerHTML = `<img src="${m.img}" alt="Memory ${idx + 1}"><p>${m.caption}</p>`;
     track.appendChild(card);
+
+    const dot = document.createElement('span');
+    dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+    dot.onclick = () => {
+      const targetCard = track.children[idx];
+      track.scrollTo({
+        left: targetCard.offsetLeft - (track.clientWidth - targetCard.clientWidth) / 2,
+        behavior: 'smooth'
+      });
+    };
+    dotsContainer.appendChild(dot);
+  });
+
+  track.addEventListener('scroll', () => {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let minDist = Infinity;
+    Array.from(track.children).forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.clientWidth / 2;
+      const dist = Math.abs(center - cardCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    Array.from(dotsContainer.children).forEach((d, idx) => {
+      d.classList.toggle('active', idx === closestIdx);
+    });
+
+    const isLast = closestIdx === totalPhotos - 1;
+    counterEl.innerHTML = isLast
+      ? `${closestIdx + 1} / ${totalPhotos} &bull; Tap Keep going below ♥`
+      : `${closestIdx + 1} / ${totalPhotos} &bull; Swipe for more &rarr;`;
   });
 
   /* =====================================================================
